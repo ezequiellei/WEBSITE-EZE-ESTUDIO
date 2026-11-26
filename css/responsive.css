@@ -1,0 +1,16 @@
+/* ==========================================================
+   ANIMACIÓN DE ENTRADA + RESPONSIVE
+   ========================================================== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  .triptych { grid-template-columns: 1fr 1fr; }
+  .triptych .project__img:last-child { display: none; }
+  .footer { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track, .ticker__track { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}

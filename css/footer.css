@@ -1,0 +1,14 @@
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 20px;
+  padding: 28px clamp(18px, 3vw, 40px);
+  font-size: 11px; letter-spacing: .03em;
+}
+.footer nav { display: flex; gap: 22px; }
+.footer nav a:hover,
+.social a:hover { opacity: .5; }
+.social { display: flex; gap: 14px; }
+.social svg { width: 20px; height: 20px; }
