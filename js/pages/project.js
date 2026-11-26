@@ -1,13 +1,16 @@
-/* Página de proyecto genérica: lee el slug de <body data-project="..."> */
+/* Página de proyecto o de producto.
+   <body data-project="slug"> → proyecto · <body data-product="slug"> → producto */
 import { mount } from "../layout.js";
 import { getProject } from "../data/projects.js";
+import { getProduct } from "../data/products.js";
 import { renderProject, initSliders } from "../components/projectView.js";
 
-const p = getProject(document.body.dataset.project);
+const { project, product } = document.body.dataset;
+const item = project ? getProject(project) : getProduct(product);
 
-if (p) {
-  mount(renderProject(p), { title: p.title });
+if (item) {
+  mount(renderProject(item), { title: item.title });
   initSliders();
 } else {
-  mount(`<section class="shop"><h2 class="h2">Project not found</h2></section>`);
+  mount(`<section class="work"><h2 class="h2">Not found</h2></section>`);
 }

@@ -5,8 +5,9 @@
    - Logo pequeño centrado: 51 × 46 px
    - Menú: ícono de 3 rayas de 60 × 60 px, a 49 px del borde derecho
    ========================================================== */
+#site-header { position: sticky; top: 0; z-index: 50; }
 .header {
-  position: sticky; top: 0; z-index: 50;
+  position: relative;
   height: 80px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 0 49px 0 28px;

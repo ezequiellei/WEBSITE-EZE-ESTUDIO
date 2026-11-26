@@ -4,13 +4,12 @@ Versión en código de [ezeestudio.co](https://www.ezeestudio.co): HTML, CSS y J
 
 ## Verlo en local
 
-Los módulos de JavaScript necesitan un servidor local (no funciona con doble clic):
-
 ```bash
-python3 -m http.server 8000
+python servidor.py
 ```
 
-Abre http://localhost:8000
+Abre solo http://localhost:8000. Usa este servidor y no `python -m http.server`: así el navegador
+no guarda copias viejas y cada cambio se ve al recargar.
 
 ## Páginas
 
@@ -18,7 +17,8 @@ Abre http://localhost:8000
 |---|---|
 | `/` | `js/data/home.js` |
 | `/work/` | `js/data/projects.js` (`workOrder`, `workFilters`) |
-| `/about/`, `/contact/`, `/shop/` | `js/data/pages.js` |
+| `/about/`, `/contact/` | `js/data/pages.js` |
+| `/shop/` y `/shop/<producto>/` | `js/data/products.js` |
 | `/projectoalmenara/`, `/apartamentoje/`, `/apartamentolv/`, `/helsinkimuseum/`, `/womenshouse/` | `js/data/projects.js` |
 
 ## Estructura
@@ -51,6 +51,15 @@ assets/img/       Imágenes locales
 
 La composición usa una retícula de 12 columnas (las 3 columnas del sitio original = 4 + 4 + 4).
 Cada imagen o texto dice en qué columna empieza (`col`), cuántas ocupa (`span`) y su proporción (`ratio`).
+
+## Shop
+
+Funciona igual que WORK. Los 4 productos actuales son ejemplos: reemplázalos en `js/data/products.js`
+y pon sus slugs en `PRODUCTS` dentro de `tools/crear_paginas.py`; luego corre `python tools/crear_paginas.py`.
+
+## Hoja de vida
+
+Al hacer clic en el nombre en ABOUT se abre `assets/cv/CV-Ezequiel-Leibovich.pdf`. Pon ahí el PDF.
 
 ## Imágenes
 

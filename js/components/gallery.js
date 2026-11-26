@@ -30,7 +30,6 @@ export function initGallery({ items, speed }) {
   let target = null;       // destino cuando se usa la flecha
   let paused = false;
   let last = performance.now();
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   el.addEventListener("mouseenter", () => paused = true);
   el.addEventListener("mouseleave", () => paused = false);
@@ -51,7 +50,7 @@ export function initGallery({ items, speed }) {
     if (target !== null) {
       x += (target - x) * Math.min(1, dt * 8);
       if (Math.abs(target - x) < 0.5) { x = target; target = null; }
-    } else if (!paused && !reduce) {
+    } else if (!paused) {
       x -= speed * dt;
     }
     if (x <= -setWidth) { x += setWidth; if (target !== null) target += setWidth; }

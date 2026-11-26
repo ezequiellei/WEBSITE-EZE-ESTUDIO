@@ -2,12 +2,14 @@
 Genera los archivos HTML de cada página.
 Uso:  python3 tools/crear_paginas.py
 Para agregar un proyecto: súmalo en js/data/projects.js y agrega su slug a PROJECTS.
+Para agregar un producto: súmalo en js/data/products.js y agrega su slug a PRODUCTS.
 """
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ["projectoalmenara", "apartamentoje", "apartamentolv", "helsinkimuseum", "womenshouse"]
-SIMPLE = ["about", "contact", "shop"]
+SIMPLE = ["about", "contact"]
+PRODUCTS = ["producto-01", "producto-02", "producto-03", "producto-04"]  # mismos slugs de js/data/products.js
 CSS = ["base", "header", "sections", "pages", "footer", "responsive"]
 
 def page(root, title, script, body_attr=""):
@@ -42,5 +44,8 @@ write(ROOT / "index.html", page("", "Home", "home"))
 write(ROOT / "work/index.html", page("../", "Work", "work"))
 for p in SIMPLE:
     write(ROOT / p / "index.html", page("../", p.capitalize(), "simple", f' data-page="{p}"'))
+write(ROOT / "shop/index.html", page("../", "Shop", "shop"))
+for p in PRODUCTS:
+    write(ROOT / "shop" / p / "index.html", page("../../", p, "project", f' data-product="{p}"'))
 for p in PROJECTS:
     write(ROOT / p / "index.html", page("../", p, "project", f' data-project="{p}"'))

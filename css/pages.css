@@ -36,39 +36,65 @@
 .pslider__btn--prev { left: 16px; }
 .pslider__btn--next { right: 16px; }
 
-/* ---------- Work ---------- */
-.work { width: 94vw; margin-inline: auto; padding-bottom: clamp(60px, 8vw, 120px); }
-.work__filters { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; margin: 10px 0 clamp(20px, 3vw, 40px); }
-.work__filters button { background: none; border: 0; font: inherit; font-size: 10px; cursor: pointer; color: var(--grey); }
-.work__filters button[aria-pressed="true"] { color: var(--black); font-weight: 700; }
-
-.work__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.1vw; }
-.card__img { aspect-ratio: 305 / 385; overflow: hidden; }
-.card__img img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
-.card:hover .card__img img { transform: scale(1.04); }
-.card__title { margin-top: 5px; font-size: max(11px, .93vw); font-weight: 400; opacity: 0; transition: opacity .3s; }
-.card:hover .card__title, .card:focus-visible .card__title { opacity: 1; }
-.work__empty { font-weight: 700; font-size: clamp(28px, 4vw, 45px); letter-spacing: -.05em; padding: 60px 0; }
-
-/* ---------- About ---------- */
-.about {
-  width: var(--page); margin: clamp(20px, 3vw, 40px) auto clamp(60px, 8vw, 120px);
-  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pgap);
+/* ---------- Work y Shop (original a 1440 px) ----------
+   Filtros: Helvetica 16 px negro, el activo en Bold, alineados a 50 px del borde derecho,
+   uno debajo del otro cada 38 px. Grilla: 4 columnas de 305 × 385 desde y = 232. */
+.work { width: 94vw; margin-left: 2.5vw; }          /* de x = 36 a x = 1390 */
+.work__filters {
+  display: flex; flex-direction: column; align-items: flex-end;
+  margin-top: 14px;
 }
-.about__img { grid-column: 1 / span 6; aspect-ratio: 4 / 5; }
-.about__text { grid-column: 7 / span 6; font-size: var(--small); font-weight: 300; line-height: 1.5; }
-.about__text p + p { margin-top: 1.5em; }
-.about__text strong { font-weight: 700; }
+.work__filters button {
+  height: 38px; padding: 0; background: none; border: 0; cursor: pointer;
+  font-size: 16px; font-weight: 400; color: var(--black);
+}
+.work__filters button[aria-pressed="true"] { font-weight: 700; }
 
-/* ---------- Contact ---------- */
-.contact { width: var(--page); margin: clamp(30px, 5vw, 60px) auto 0; min-height: 60vh; }
-.contact__lines { font-weight: 700; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
-.contact__lines a, .contact__lines p { display: block; }
-.contact__lines a:hover { opacity: .5; }
-.contact__note { margin-top: clamp(60px, 9vw, 100px); font-size: var(--small); font-weight: 300; line-height: 1.5; }
+.work__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.85vw 3.1vw; margin-top: 24px; }
+.card__img { aspect-ratio: 305 / 385; overflow: hidden; }
+.card__title {
+  margin-top: 5px; font-size: max(11px, .93vw); font-weight: 400; line-height: 1;
+  opacity: 0; transition: opacity .3s;
+}
+.card__price { margin-left: .6em; color: var(--grey); }
+.card:hover .card__title, .card:focus-visible .card__title { opacity: 1; }
+.work__empty { font-weight: 700; font-size: 30px; padding: 60px 0; }
 
-/* ---------- Shop ---------- */
-.shop { width: var(--page); margin: clamp(40px, 6vw, 80px) auto 0; min-height: 60vh; }
+.placeholder { width: 100%; height: 100%; background: #e6e6e6; }
+
+/* ---------- About (original a 1440 px) ----------
+   Foto 642 × 830 en x = 41; texto desde x = 735, ancho 656,
+   Helvetica Light 20.6 px (1.43vw), interlineado 1.4; una línea vacía entre párrafos. */
+.about {
+  display: grid; grid-template-columns: 44.6vw 45.6vw; column-gap: 3.6vw;
+  margin: 51px 0 0 2.85vw;
+}
+.about__img { aspect-ratio: 642 / 830; }
+.about__text { font-size: 1.43vw; font-weight: 300; line-height: 1.4; }
+.about__text p + p { margin-top: 1.4em; }
+.about__name { font-weight: 400; }   /* el nombre va en Helvetica Roman (más gruesa que Light) */
+
+/* Hoja de vida en ventana */
+.cv {
+  position: fixed; inset: 0; z-index: 120; background: var(--white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s;
+}
+.cv.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.cv__frame { width: min(900px, 90vw); height: 82vh; border: 0; }
+.cv__close { position: absolute; top: 14px; right: 53px; width: 50px; height: 50px; padding: 2px; background: none; border: 0; cursor: pointer; }
+.cv__close svg { width: 100%; height: 100%; }
+.cv__open { font-size: 12px; }
+
+/* ---------- Contact (original a 1440 px) ----------
+   Helvetica Bold 40.8 px (2.83vw), interlineado 1.2, desde x = 37 y y = 146.
+   Nota: Helvetica Light 15.8 px (1.1vw), interlineado 1.2, en y = 474. */
+.contact { margin: 66px 0 0 37px; }
+.contact__lines { font-weight: 700; font-size: 2.83vw; line-height: 1.2; }
+.contact__note { margin-top: calc(474px - 146px - 4 * 2.83vw * 1.2); font-size: 1.1vw; font-weight: 300; line-height: 1.2; }
+
+/* Producto: botón de compra bajo la ficha */
+.pinfo__buy { margin-top: 1.5em; font-weight: 700; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
@@ -77,8 +103,12 @@
   .prow > * { grid-column: 1 / -1 !important; align-self: start !important; }
   .pinfo--right { text-align: left; }
   .work__grid { grid-template-columns: 1fr 1fr; }
-  .work__filters { flex-direction: row; justify-content: flex-end; }
+  .work__filters { flex-direction: row; justify-content: flex-end; gap: 14px; margin-right: 0; }
+  .work__filters button { font-size: 13px; }
+  .about { grid-template-columns: 1fr; margin: 20px 4vw 0; row-gap: 20px; }
+  .about__text { font-size: 15px; }
+  .contact { margin: 40px 16px 0; }
+  .contact__lines { font-size: 26px; }
+  .contact__note { margin-top: 60px; font-size: 13px; }
   .card__title { opacity: 1; }
-  .about__img, .about__text { grid-column: 1 / -1; }
-  .about__text { margin-top: 24px; }
 }

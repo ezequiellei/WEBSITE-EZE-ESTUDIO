@@ -8,12 +8,13 @@ const items = {
   info: (it, p) => `
     <div class="pinfo pinfo--${it.align || "right"}" ${place(it)}>
       ${p.info.map(l => `<p>${l || "&nbsp;"}</p>`).join("")}
+      ${p.buy ? `<p class="pinfo__buy"><a class="link-blue" href="${p.buy.href}">${p.buy.label}</a></p>` : ""}
     </div>`,
 
   img: (it) => `
     <figure class="pimg" ${place(it)}>
       <div class="pimg__frame" style="aspect-ratio:${it.ratio};${it.inset ? `width:${it.inset * 100}%;margin-inline:auto;` : ""}">
-        <img src="${img(it.img)}" alt="" loading="lazy">
+        ${it.img ? `<img src="${img(it.img)}" alt="" loading="lazy">` : `<div class="placeholder"></div>`}
       </div>
     </figure>`,
 
@@ -32,7 +33,7 @@ const items = {
     </div>`,
 };
 
-const kind = (it) => it.info ? "info" : it.slider ? "slider" : it.img ? "img" : "text";
+const kind = (it) => it.info ? "info" : it.slider ? "slider" : ("img" in it) ? "img" : "text";
 
 export function renderProject(p) {
   const rows = p.rows.map(row => `

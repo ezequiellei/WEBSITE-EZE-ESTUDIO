@@ -57,7 +57,8 @@
   color: var(--black);
 }
 .talk__line--1 { letter-spacing: -.06em; }
-.talk__line a:hover { opacity: .6; }
+.talk__line a { transition: color .1s ease-in-out; }
+.talk__line a:hover { color: var(--blue); }
 
 /* Animación: se descubre de izquierda a derecha */
 .talk__line { clip-path: inset(0 100% 0 0); }

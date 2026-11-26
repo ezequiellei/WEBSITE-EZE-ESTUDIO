@@ -1,17 +1,20 @@
-/* Página WORK: filtros + grilla de proyectos */
+/* Grilla de WORK y SHOP: filtros arriba a la derecha + tarjetas de 4 columnas.
+   Al pasar el mouse aparece el nombre (y el precio en SHOP) debajo de la foto. */
 import { img, href } from "../utils/media.js";
 
-export function renderWork(projects, filters) {
+export function renderWork(items, filters, { base = "", showPrice = false } = {}) {
   return `
     <section class="work">
       <nav class="work__filters" aria-label="Filter">
-        ${filters.map((f, i) => `<button data-filter="${f.id}" aria-pressed="${i === 0}">${f.label}</button>`).join("")}
+        ${filters.map((f, i) => `<button class="link-blue" data-filter="${f.id}" aria-pressed="${i === 0}">${f.label}</button>`).join("")}
       </nav>
       <div class="work__grid">
-        ${projects.map(p => `
-          <a class="card" href="${href(p.slug + "/")}" data-category="${p.category}">
-            <div class="card__img"><img src="${img(p.thumb, 900)}" alt="${p.title}" loading="lazy"></div>
-            <h2 class="card__title">${p.title}</h2>
+        ${items.map(p => `
+          <a class="card" href="${href(base + p.slug + "/")}" data-category="${p.category}">
+            <div class="card__img">
+              ${p.thumb ? `<img src="${img(p.thumb, 900)}" alt="${p.title}" loading="lazy">` : `<div class="placeholder"></div>`}
+            </div>
+            <h2 class="card__title">${p.title}${showPrice && p.price ? `<span class="card__price">${p.price}</span>` : ""}</h2>
           </a>`).join("")}
       </div>
       <p class="work__empty" hidden>WIP</p>
@@ -22,6 +25,7 @@ export function initWorkFilters() {
   const buttons = document.querySelectorAll(".work__filters button");
   const cards = document.querySelectorAll(".card");
   const empty = document.querySelector(".work__empty");
+  if (!buttons.length) return;
 
   const apply = (id) => {
     let shown = 0;
