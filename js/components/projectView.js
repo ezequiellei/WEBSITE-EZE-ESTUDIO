@@ -1,0 +1,56 @@
+/* Página de proyecto: filas sobre una retícula de 12 columnas */
+import { img } from "../utils/media.js";
+
+const place = (it) =>
+  `style="grid-column:${it.col} / span ${it.span};${it.valign ? `align-self:${it.valign};` : ""}"`;
+
+const items = {
+  info: (it, p) => `
+    <div class="pinfo pinfo--${it.align || "right"}" ${place(it)}>
+      ${p.info.map(l => `<p>${l || "&nbsp;"}</p>`).join("")}
+    </div>`,
+
+  img: (it) => `
+    <figure class="pimg" ${place(it)}>
+      <div class="pimg__frame" style="aspect-ratio:${it.ratio};${it.inset ? `width:${it.inset * 100}%;margin-inline:auto;` : ""}">
+        <img src="${img(it.img)}" alt="" loading="lazy">
+      </div>
+    </figure>`,
+
+  slider: (it) => `
+    <div class="pslider" ${place(it)} style="aspect-ratio:${it.ratio}">
+      <div class="pslider__track">
+        ${it.slider.map(s => `<img src="${img(s)}" alt="" loading="lazy">`).join("")}
+      </div>
+      <button class="pslider__btn pslider__btn--prev" aria-label="Previous">‹</button>
+      <button class="pslider__btn pslider__btn--next" aria-label="Next">›</button>
+    </div>`,
+
+  text: (it) => `
+    <div class="ptext" ${place(it)}>
+      ${it.text.map(t => `<p>${t}</p>`).join("")}
+    </div>`,
+};
+
+const kind = (it) => it.info ? "info" : it.slider ? "slider" : it.img ? "img" : "text";
+
+export function renderProject(p) {
+  const rows = p.rows.map(row => `
+    <div class="prow reveal">
+      ${row.map(it => items[kind(it)](it, p)).join("")}
+    </div>`).join("");
+
+  return `<article class="pgrid">${rows}</article>`;
+}
+
+/* Carruseles: flechas + teclado */
+export function initSliders() {
+  document.querySelectorAll(".pslider").forEach(s => {
+    const track = s.querySelector(".pslider__track");
+    const n = track.children.length;
+    let i = 0;
+    const go = (d) => { i = (i + d + n) % n; track.style.transform = `translateX(-${i * 100}%)`; };
+    s.querySelector(".pslider__btn--prev").addEventListener("click", () => go(-1));
+    s.querySelector(".pslider__btn--next").addEventListener("click", () => go(1));
+  });
+}

@@ -1,44 +1,64 @@
 # EZE ESTUDIO — sitio web
 
-Versión en código del sitio [ezeestudio.co](https://www.ezeestudio.co): HTML, CSS y JavaScript sin librerías ni compilación.
+Versión en código de [ezeestudio.co](https://www.ezeestudio.co): HTML, CSS y JavaScript sin librerías ni compilación.
 
 ## Verlo en local
 
-Los módulos de JavaScript no funcionan abriendo el archivo con doble clic; hace falta un servidor local:
+Los módulos de JavaScript necesitan un servidor local (no funciona con doble clic):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Luego abre http://localhost:8000
+Abre http://localhost:8000
+
+## Páginas
+
+| URL | Archivo de contenido |
+|---|---|
+| `/` | `js/data/home.js` |
+| `/work/` | `js/data/projects.js` (`workOrder`, `workFilters`) |
+| `/about/`, `/contact/`, `/shop/` | `js/data/pages.js` |
+| `/projectoalmenara/`, `/apartamentoje/`, `/apartamentolv/`, `/helsinkimuseum/`, `/womenshouse/` | `js/data/projects.js` |
 
 ## Estructura
 
 ```
-index.html              Esqueleto de la página
+index.html, work/, about/ …   HTML de cada página (generados, casi vacíos)
 css/
-  base.css              Colores, tipografía, reset, estilos compartidos
-  header.css            Header y menú
-  sections.css          Hero, galería, proyectos, statement, contacto, franja de texto
-  footer.css            Footer
-  responsive.css        Celular, animación de entrada, movimiento reducido
+  base.css        Colores, tipografía, reset
+  header.css      Header, idiomas y menú
+  sections.css    Secciones del home
+  pages.css       Proyecto, work, about, contact, shop
+  footer.css      Footer
+  responsive.css  Celular y animación de entrada
 js/
-  content.js            ← TODO el contenido: textos, imágenes, links
-  main.js               Arma la página
-  components/           Un archivo por sección
-  utils/reveal.js       Animación al hacer scroll
-assets/img/             Imágenes locales
+  data/           ← TODO el contenido: textos, imágenes, links
+  components/     Un archivo por pieza (header, galería, grilla de proyecto…)
+  pages/          Arma cada página
+  layout.js       Header + contenido + footer, común a todas
+  utils/          Rutas de imágenes y animación al hacer scroll
+tools/
+  crear_paginas.py  Regenera los HTML de las páginas
+assets/img/       Imágenes locales
 ```
 
-## Editar contenido
+## Agregar un proyecto
 
-Todo se cambia en `js/content.js`:
-- **Nuevo proyecto en el home:** agrega un objeto a `blocks` (`type: "project"` o `"triptych"`).
-- **Galería:** agrega o quita imágenes en `gallery` (`shape`: `p` vertical, `l` horizontal, `s` cuadrada, `b` banner).
-- **Colores y tamaños:** variables al inicio de `css/base.css`.
+1. En `js/data/projects.js`, copia un proyecto existente y cambia `slug`, textos e imágenes.
+2. Agrega el `slug` a `workOrder` (para que salga en WORK) y a `PROJECTS` en `tools/crear_paginas.py`.
+3. Corre `python3 tools/crear_paginas.py`.
+
+La composición usa una retícula de 12 columnas (las 3 columnas del sitio original = 4 + 4 + 4).
+Cada imagen o texto dice en qué columna empieza (`col`), cuántas ocupa (`span`) y su proporción (`ratio`).
+
+## Imágenes
+
+Hoy se cargan desde Wix. Para usar imágenes propias, ponlas en `assets/img/` y reemplaza el id por la ruta,
+por ejemplo `"assets/img/lv-01.jpg"`.
 
 ## Pendiente
 
-- Las imágenes se cargan desde Wix. Pasarlas a `assets/img/` y cambiar las rutas en `content.js`.
-- Páginas internas: work, about, contact, shop y los tres proyectos.
-- Traducciones ES / FR / PT (los botones de idioma solo cambian el estado visual).
+- Pasar las imágenes a `assets/img/`.
+- Traducciones ES / FR / PT (los botones solo cambian el estado visual).
+- Filtros Design y Publications de WORK: no hay proyectos con esas categorías todavía (muestran "WIP").

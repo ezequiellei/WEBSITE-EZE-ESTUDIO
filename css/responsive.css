@@ -7,7 +7,7 @@
 @media (max-width: 640px) {
   .triptych { grid-template-columns: 1fr 1fr; }
   .triptych .project__img:last-child { display: none; }
-  .footer { flex-direction: column; text-align: center; }
+  .footer { flex-direction: column-reverse; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

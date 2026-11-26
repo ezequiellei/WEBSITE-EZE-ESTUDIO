@@ -1,27 +1,26 @@
 /* Bloques del home: proyecto, tríptico, statement y llamado a contacto */
+import { img, href } from "../utils/media.js";
 
 const heading = (b) => `
   <h2 class="h2">${b.title}</h2>
-  <a class="cta" href="${b.href}">${b.cta}</a>`;
+  <a class="cta" href="${href(b.href)}">${b.cta}</a>`;
 
-const image = (img, href, cls = "") => `
-  <a class="project__img ${cls}" href="${href}">
-    <img src="${img.src}" alt="${img.alt}" loading="lazy">
+const picture = (im, link, cls = "") => `
+  <a class="project__img ${cls}" href="${href(link)}">
+    <img src="${img(im.src)}" alt="${im.alt}" loading="lazy">
   </a>`;
 
 const renderers = {
   project: (b) => `
     <article class="project wrap reveal">
       ${heading(b)}
-      ${image(b.image, b.href, `ratio-${b.ratio}`)}
+      ${picture(b.image, b.href, `ratio-${b.ratio}`)}
     </article>`,
 
   triptych: (b) => `
     <article class="project wrap reveal ${b.flush ? "project--flush" : ""}">
       ${heading(b)}
-      <div class="triptych">
-        ${b.images.map(img => image(img, b.href)).join("")}
-      </div>
+      <div class="triptych">${b.images.map(im => picture(im, b.href)).join("")}</div>
     </article>`,
 
   statement: (b) => `
@@ -32,7 +31,7 @@ const renderers = {
   talk: (b) => `
     <section class="talk wrap reveal">
       <h2 class="h2">${b.title}</h2>
-      <a class="talk__btn" href="${b.href}">${b.button}</a>
+      <a class="talk__btn" href="${href(b.href)}">${b.button}</a>
     </section>`,
 };
 

@@ -1,14 +1,13 @@
 /* ==========================================================
-   FOOTER
+   FOOTER — copyright en Helvetica Bold 16 px + redes
    ========================================================== */
 .footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 20px;
-  padding: 28px clamp(18px, 3vw, 40px);
-  font-size: 11px; letter-spacing: .03em;
+  margin-top: clamp(40px, 6vw, 80px);
+  padding: 24px clamp(18px, 2.6vw, 40px);
+  font-weight: 700; font-size: clamp(11px, 1.56vw, 16px);
 }
-.footer nav { display: flex; gap: 22px; }
-.footer nav a:hover,
-.social a:hover { opacity: .5; }
 .social { display: flex; gap: 14px; }
+.social a:hover { opacity: .5; }
 .social svg { width: 20px; height: 20px; }

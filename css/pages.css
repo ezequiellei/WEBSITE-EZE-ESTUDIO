@@ -1,0 +1,83 @@
+/* ==========================================================
+   PÁGINAS INTERNAS — proyecto, work, about, contact, shop
+   Medidas tomadas del sitio original (pantalla de 1024 px):
+   contenido de 953 px = 93vw, 3 columnas de 296 px, separación 33 px.
+   ========================================================== */
+:root {
+  --page: 93vw;
+  --pgap: 3.2vw;            /* separación entre columnas e imágenes */
+  --small: clamp(10px, 1vw, 13px);  /* texto de proyectos (10.2 px a 1024) */
+}
+
+.page { width: var(--page); margin-inline: auto; }
+
+/* ---------- Proyecto ---------- */
+.pgrid { width: var(--page); margin: clamp(20px, 3vw, 40px) auto 0; display: flex; flex-direction: column; gap: var(--pgap); }
+.prow { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pgap); align-items: start; }
+
+.pimg { margin: 0; }
+.pimg__frame { overflow: hidden; }
+.pimg__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.pinfo, .ptext { font-size: var(--small); font-weight: 300; line-height: 1.5; }
+.pinfo--right { text-align: right; }
+.pinfo--left { text-align: left; }
+.ptext p + p { margin-top: 1.5em; }
+
+.pslider { position: relative; overflow: hidden; }
+.pslider__track { display: flex; height: 100%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.pslider__track img { flex: 0 0 100%; height: 100%; object-fit: cover; }
+.pslider__btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .8); font-size: 24px; line-height: 1; cursor: pointer;
+}
+.pslider__btn--prev { left: 16px; }
+.pslider__btn--next { right: 16px; }
+
+/* ---------- Work ---------- */
+.work { width: var(--page); margin-inline: auto; padding-bottom: clamp(60px, 8vw, 120px); }
+.work__filters { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; margin: 10px 0 clamp(20px, 3vw, 40px); }
+.work__filters button { background: none; border: 0; font: inherit; font-size: 10px; cursor: pointer; color: var(--grey); }
+.work__filters button[aria-pressed="true"] { color: var(--black); font-weight: 700; }
+
+.work__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--pgap); }
+.card__img { aspect-ratio: 216 / 273; overflow: hidden; }
+.card__img img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+.card:hover .card__img img { transform: scale(1.04); }
+.card__title { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: -.02em; opacity: 0; transition: opacity .3s; }
+.card:hover .card__title, .card:focus-visible .card__title { opacity: 1; }
+.work__empty { font-weight: 700; font-size: clamp(28px, 4vw, 45px); letter-spacing: -.05em; padding: 60px 0; }
+
+/* ---------- About ---------- */
+.about {
+  width: var(--page); margin: clamp(20px, 3vw, 40px) auto clamp(60px, 8vw, 120px);
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pgap);
+}
+.about__img { grid-column: 1 / span 6; aspect-ratio: 4 / 5; }
+.about__text { grid-column: 7 / span 6; font-size: var(--small); font-weight: 300; line-height: 1.5; }
+.about__text p + p { margin-top: 1.5em; }
+.about__text strong { font-weight: 700; }
+
+/* ---------- Contact ---------- */
+.contact { width: var(--page); margin: clamp(30px, 5vw, 60px) auto 0; min-height: 60vh; }
+.contact__lines { font-weight: 700; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
+.contact__lines a, .contact__lines p { display: block; }
+.contact__lines a:hover { opacity: .5; }
+.contact__note { margin-top: clamp(60px, 9vw, 100px); font-size: var(--small); font-weight: 300; line-height: 1.5; }
+
+/* ---------- Shop ---------- */
+.shop { width: var(--page); margin: clamp(40px, 6vw, 80px) auto 0; min-height: 60vh; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  :root { --small: 12px; --pgap: 16px; }
+  .prow { grid-template-columns: 1fr; row-gap: 16px; }
+  .prow > * { grid-column: 1 / -1 !important; align-self: start !important; }
+  .pinfo--right { text-align: left; }
+  .work__grid { grid-template-columns: 1fr 1fr; }
+  .work__filters { flex-direction: row; justify-content: flex-end; }
+  .card__title { opacity: 1; }
+  .about__img, .about__text { grid-column: 1 / -1; }
+  .about__text { margin-top: 24px; }
+}

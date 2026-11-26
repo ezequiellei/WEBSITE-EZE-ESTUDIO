@@ -4,8 +4,8 @@
 
 /* ---------- Hero (logo) ---------- */
 .hero { display: grid; place-items: center; padding: clamp(40px, 8vw, 90px) 0 clamp(50px, 9vw, 110px); }
-.hero__logo { width: clamp(120px, 18vw, 190px); }
-.hero__word { width: clamp(130px, 19vw, 200px); margin-top: 14px; }
+.hero__logo { width: clamp(120px, 18vw, 190px); height: auto; }
+.hero__word { width: clamp(130px, 19vw, 200px); height: auto; margin-top: 14px; }
 
 /* ---------- Galería en bucle ---------- */
 .gallery { position: relative; overflow: hidden; height: clamp(200px, 34vw, 340px); }
