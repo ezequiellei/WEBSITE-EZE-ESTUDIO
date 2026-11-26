@@ -1,5 +1,6 @@
-/* Header: idiomas, logo y menú hamburguesa con overlay */
+/* Header: idiomas, logo pequeño y menú de 3 rayas con pantalla blanca */
 import { img, href } from "../utils/media.js";
+import { burger, close } from "./icons.js";
 
 export function renderHeader(root, site) {
   root.innerHTML = `
@@ -10,30 +11,43 @@ export function renderHeader(root, site) {
             <span class="lang__long">${l.long}</span><span class="lang__short">${l.short}</span>
           </button>`).join("")}
       </div>
-      <a href="${href("")}" aria-label="EZE ESTUDIO — home">
-        <img class="header__mark" src="${img(site.logo, 120)}" alt="EZE ESTUDIO">
+      <a class="header__mark" href="${href("")}" aria-label="EZE ESTUDIO — home">
+        <img src="${img(site.logo, 200)}" alt="EZE ESTUDIO">
       </a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" aria-label="Menu" aria-expanded="false">${burger}</button>
     </header>
 
-    <nav class="menu" aria-label="Main">
-      <button class="menu__close">CLOSE ✕</button>
-      ${site.nav.map(n => `<a href="${href(n.href)}">${n.label}</a>`).join("")}
-    </nav>`;
+    <div class="menu" role="dialog" aria-label="Menu" aria-hidden="true">
+      <button class="menu__close" aria-label="Close">${close}</button>
+      <nav class="menu__nav">
+        ${site.nav.map(n => `<a href="${href(n.href)}">${n.label}</a>`).join("")}
+      </nav>
+    </div>`;
 
+  // Menú
   const menu = root.querySelector(".menu");
-  const burger = root.querySelector(".burger");
+  const btn = root.querySelector(".burger");
   const toggle = open => {
     menu.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", open);
+    menu.setAttribute("aria-hidden", !open);
+    btn.setAttribute("aria-expanded", open);
     document.body.style.overflow = open ? "hidden" : "";
   };
-  burger.addEventListener("click", () => toggle(true));
+  btn.addEventListener("click", () => toggle(true));
   root.querySelector(".menu__close").addEventListener("click", () => toggle(false));
   document.addEventListener("keydown", e => e.key === "Escape" && toggle(false));
 
-  // Idiomas: por ahora solo visual; aquí se conectan las traducciones
+  // Idiomas (por ahora solo visual)
   const langs = root.querySelectorAll(".lang button");
   langs.forEach(b => b.addEventListener("click", () =>
     langs.forEach(x => x.setAttribute("aria-pressed", x === b))));
+
+  // En el home el logo pequeño aparece solo después de pasar el logo grande
+  const heroLogo = document.querySelector(".hero__logo");
+  const mark = root.querySelector(".header__mark");
+  if (heroLogo) {
+    mark.classList.add("is-hidden");
+    new IntersectionObserver(([e]) => mark.classList.toggle("is-hidden", e.isIntersecting))
+      .observe(heroLogo);
+  }
 }

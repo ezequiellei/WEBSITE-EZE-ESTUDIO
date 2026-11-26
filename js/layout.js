@@ -6,8 +6,8 @@ import { initReveal } from "./utils/reveal.js";
 
 export function mount(html, { title } = {}) {
   if (title) document.title = `${title} | EZE ESTUDIO`;
+  document.getElementById("top").innerHTML = html;   // primero el contenido (el header mira el logo del hero)
   renderHeader(document.getElementById("site-header"), site);
-  document.getElementById("top").innerHTML = html;
   renderFooter(document.getElementById("site-footer"), site);
   initReveal();
 }

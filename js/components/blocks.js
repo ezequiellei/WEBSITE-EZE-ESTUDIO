@@ -1,44 +1,32 @@
-/* Bloques del home: proyecto, tríptico, statement y llamado a contacto */
+/* Bloques del home: proyecto (una imagen) y tríptico (tres imágenes) */
 import { img, href } from "../utils/media.js";
+import { circleArrow } from "./icons.js";
 
 const heading = (b) => `
-  <h2 class="h2">${b.title}</h2>
-  <a class="cta" href="${href(b.href)}">${b.cta}</a>`;
+  <h2 class="title">${b.title}</h2>
+  <a class="cta" href="${href(b.href)}">
+    <span class="cta__icon">${circleArrow}</span><span class="cta__label">${b.cta}</span>
+  </a>`;
 
-const picture = (im, link, cls = "") => `
-  <a class="project__img ${cls}" href="${href(link)}">
+const picture = (im, link, ratio) => `
+  <a class="project__img" href="${href(link)}" style="aspect-ratio:${ratio}">
     <img src="${img(im.src)}" alt="${im.alt}" loading="lazy">
   </a>`;
 
 const renderers = {
   project: (b) => `
-    <article class="project wrap reveal">
+    <article class="project">
       ${heading(b)}
-      ${picture(b.image, b.href, `ratio-${b.ratio}`)}
+      ${picture(b.image, b.href, b.ratio)}
     </article>`,
 
   triptych: (b) => `
-    <article class="project wrap reveal ${b.flush ? "project--flush" : ""}">
+    <article class="project">
       ${heading(b)}
-      <div class="triptych">${b.images.map(im => picture(im, b.href)).join("")}</div>
+      <div class="triptych">${b.images.map(im => picture(im, b.href, b.ratio)).join("")}</div>
     </article>`,
-
-  statement: (b) => `
-    <section class="statement wrap reveal">
-      <h2 class="h2">${b.text}</h2>
-    </section>`,
-
-  talk: (b) => `
-    <section class="talk wrap reveal">
-      <h2 class="h2">${b.title}</h2>
-      <a class="talk__btn" href="${href(b.href)}">${b.button}</a>
-    </section>`,
 };
 
 export function renderBlocks(blocks) {
-  return blocks.map(b => {
-    const render = renderers[b.type];
-    if (!render) { console.warn(`Bloque desconocido: ${b.type}`); return ""; }
-    return render(b);
-  }).join("");
+  return blocks.map(b => renderers[b.type]?.(b) ?? "").join("");
 }

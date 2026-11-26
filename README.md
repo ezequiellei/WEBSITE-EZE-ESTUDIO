@@ -28,7 +28,7 @@ index.html, work/, about/ …   HTML de cada página (generados, casi vacíos)
 css/
   base.css        Colores, tipografía, reset
   header.css      Header, idiomas y menú
-  sections.css    Secciones del home
+  sections.css    Home: hero, galería, proyectos, "Feel connected"
   pages.css       Proyecto, work, about, contact, shop
   footer.css      Footer
   responsive.css  Celular y animación de entrada

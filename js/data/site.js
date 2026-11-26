@@ -4,6 +4,8 @@
 
 export const site = {
   logo: "fe9095_ba149efbbac740ac82e559b04f6768d2~mv2.png",
+  /* El PNG del logo tiene margen blanco; el original lo recorta así: */
+  logoCrop: "x_372,y_371,w_917,h_909",
   wordmark: "fe9095_9631c07a33fa42e68c22a7eb1f71d8bf~mv2.png",
   nav: [
     { label: "WORK", href: "work/" },

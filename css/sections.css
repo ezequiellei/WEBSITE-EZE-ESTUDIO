@@ -1,59 +1,66 @@
 /* ==========================================================
-   SECCIONES DEL HOME
+   HOME  (medidas del original; a 1440 px de ancho:
+   contenido 1086 px desde x = 170 → 75.4vw con margen 11.8vw)
    ========================================================== */
 
-/* ---------- Hero (logo) ---------- */
-.hero { display: grid; place-items: center; padding: clamp(40px, 8vw, 90px) 0 clamp(50px, 9vw, 110px); }
-.hero__logo { width: clamp(120px, 18vw, 190px); height: auto; }
-.hero__word { width: clamp(130px, 19vw, 200px); height: auto; margin-top: 14px; }
-
-/* ---------- Galería en bucle ---------- */
-.gallery { position: relative; overflow: hidden; height: clamp(200px, 34vw, 340px); }
-.gallery__track {
-  display: flex; gap: var(--gap); height: 100%; width: max-content;
-  animation: slide 60s linear infinite;
+/* ---------- Hero: logo 273 × 270, ESTUDIO 290 × 29 ---------- */
+.hero {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(8.33vw - 12px);       /* logo a 188 px del borde superior */
 }
-.gallery:hover .gallery__track { animation-play-state: paused; }
-.gallery__item { height: 100%; flex: none; }
-.gallery__item.p { aspect-ratio: 2 / 3; }    /* vertical */
-.gallery__item.l { aspect-ratio: 3 / 2; }    /* horizontal */
-.gallery__item.s { aspect-ratio: 1 / 1; }    /* cuadrada */
-.gallery__item.b { aspect-ratio: 3.12 / 1; } /* banner */
+.hero__logo { width: 18.9vw; height: auto; aspect-ratio: 917 / 909; }
+.hero__word { width: 20.1vw; height: auto; aspect-ratio: 10 / 1; margin-top: 1.33vw; }
+
+/* ---------- Galería: 273 px de alto, 21 px entre fotos ---------- */
+.gallery {
+  position: relative; overflow: hidden;
+  height: 273px;
+  margin-top: 18.4vw;
+}
+.gallery__track { display: flex; gap: 21px; height: 100%; will-change: transform; }
+.gallery__item { flex: none; height: 100%; }
+.gallery__next {
+  position: absolute; right: 33.5px; top: calc(50% - 11px);
+  width: 34px; height: 22px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+}
+.gallery__next svg { width: 100%; height: 100%; fill: var(--black); }
 
 /* ---------- Proyectos ---------- */
-.project { padding-top: clamp(60px, 9vw, 120px); }
-.project--flush { padding-top: 0; }
-.project__img { display: block; overflow: hidden; }
-.project__img img { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
-.project__img:hover img { transform: scale(1.03); }
+.home-projects { width: 75.4vw; margin-left: 11.8vw; }
+.project { margin-top: 6.8vw; }
+.project:first-child { margin-top: 5.7vw; }
 
-.ratio-wide   { aspect-ratio: 5 / 3; }
-.ratio-pano   { aspect-ratio: 1.85 / 1; }
-.ratio-banner { aspect-ratio: 4.7 / 1; }
-
-.triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-.triptych .project__img { aspect-ratio: .63 / 1; }
-
-/* ---------- Statement ---------- */
-.statement { padding: clamp(80px, 12vw, 160px) 0; text-align: center; }
-.statement .h2 { font-size: clamp(30px, 5vw, 64px); text-transform: uppercase; }
-
-/* ---------- Let's talk ---------- */
-.talk { padding: clamp(90px, 13vw, 170px) 0 clamp(60px, 8vw, 100px); text-align: center; }
-.talk .h2 { font-size: clamp(32px, 5vw, 60px); }
-.talk__btn {
-  display: inline-block; margin-top: 28px; padding: 16px 36px;
-  border: 2px solid var(--black);
-  font-weight: 700; font-size: clamp(18px, 2vw, 24px); letter-spacing: -.03em;
-  transition: background .25s, color .25s;
+.title {                                  /* Helvetica Bold 30/33, negro */
+  font-weight: 700; font-size: 30px; line-height: 33px;
+  letter-spacing: -.6px; color: var(--black);
 }
-.talk__btn:hover { background: var(--black); color: var(--white); }
 
-/* ---------- Franja de texto ---------- */
-.ticker {
-  display: block; overflow: hidden; white-space: nowrap;
-  border-block: 1px solid var(--black); padding: 18px 0;
+.cta {                                    /* ● EXPLORE THE PROJECT */
+  display: flex; width: max-content; align-items: center; gap: 3px;
+  height: 20px; margin-top: 4px;
+  font-size: 12px; line-height: 1.4; color: var(--black);
 }
-.ticker__track { display: inline-block; animation: slide 30s linear infinite; }
-.ticker span { font-weight: 700; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.04em; padding-right: .6em; }
-.ticker:hover { background: var(--black); color: var(--white); }
+.cta__icon { width: 20px; height: 20px; flex: none; }
+.cta__icon svg { width: 100%; height: 100%; fill: var(--black); }
+
+.project__img { display: block; overflow: hidden; margin-top: 1.74vw; }
+.triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3vw; margin-top: 1.74vw; }
+.triptych .project__img { margin-top: 0; }
+
+/* ---------- Feel connected / LET'S TALK! ---------- */
+.talk { margin-top: 4.6vw; text-align: center; }
+.talk__line {
+  font-weight: 700;
+  font-size: 4.75vw;            /* 68.4 px a 1440 */
+  line-height: 1.36;
+  color: var(--black);
+}
+.talk__line--1 { letter-spacing: -.06em; }
+.talk__line a:hover { opacity: .6; }
+
+/* Animación: se descubre de izquierda a derecha */
+.talk__line { clip-path: inset(0 100% 0 0); }
+.talk.is-in .talk__line--1 { animation: reveal 3s linear forwards; }
+.talk.is-in .talk__line--2 { animation: reveal 1.5s linear 3s forwards; }
+@keyframes reveal { to { clip-path: inset(0 0 0 0); } }

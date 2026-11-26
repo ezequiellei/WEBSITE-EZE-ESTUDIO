@@ -1,17 +1,16 @@
 /* ==========================================================
-   BASE — tokens, reset y utilidades
+   BASE — tokens, reset
+   El original usa Helvetica (helvetica-w01, licenciada por Wix).
+   Aquí se usa la Helvetica del sistema; en Windows cae a Arial.
    ========================================================== */
 :root {
   --black: #000;
   --white: #fff;
   --grey: #6e6e6e;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --wrap: min(1100px, 88vw);
-  --gap: clamp(12px, 1.6vw, 22px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
   color: var(--black);
@@ -20,33 +19,7 @@ body {
 }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
 
-.wrap { width: var(--wrap); margin-inline: auto; }
-
-/* Título principal: Helvetica Bold, tracking cerrado */
-.h2 {
-  font-weight: 700;
-  font-size: clamp(28px, 4vw, 45px);
-  line-height: 1;
-  letter-spacing: -.05em;
-}
-
-/* Link pequeño con punto negro: "● EXPLORE THE PROJECT" */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 10px 0 16px;
-  font-size: 9px;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-}
-.cta::before {
-  content: "";
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--black);
-}
-.cta:hover { opacity: .55; }
-
-@keyframes slide { to { transform: translateX(-50%); } }
+/* Título genérico usado en páginas internas (Shop, Work vacío) */
+.h2 { font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
