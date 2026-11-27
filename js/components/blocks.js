@@ -1,6 +1,7 @@
 /* Bloques del home: proyecto (una imagen) y tríptico (tres imágenes) */
 import { img, href } from "../utils/media.js";
 import { circleArrow } from "./icons.js";
+import { renderRibbon } from "./ribbon.js";
 
 const heading = (b) => `
   <h2 class="title">${b.title}</h2>
@@ -14,6 +15,8 @@ const picture = (im, link, ratio) => `
   </a>`;
 
 const renderers = {
+  ribbon: (b) => `<div class="project project--ribbon">${renderRibbon(b.text)}</div>`,
+
   project: (b) => `
     <article class="project">
       ${heading(b)}

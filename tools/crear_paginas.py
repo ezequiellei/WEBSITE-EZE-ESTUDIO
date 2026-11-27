@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ["projectoalmenara", "apartamentoje", "apartamentolv", "helsinkimuseum", "womenshouse"]
 SIMPLE = ["about", "contact"]
-PRODUCTS = ["producto-01", "producto-02", "producto-03", "producto-04"]  # mismos slugs de js/data/products.js
+PRODUCTS = ["garra-pata-stool", "cuadrupedo-stool", "tripode-stool", "producto-04"]  # mismos slugs de js/data/products.js
 CSS = ["base", "header", "sections", "pages", "footer", "responsive"]
 
 def page(root, title, script, body_attr=""):

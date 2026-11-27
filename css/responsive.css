@@ -1,31 +1,68 @@
 /* ==========================================================
-   ANIMACIÓN DE ENTRADA + CELULAR
+   ANIMACIÓN DE ENTRADA + iPad + CELULAR
+   Medidas tomadas del sitio original en iPad (820 px) y celular (390 px).
+   Igual que en Wix: iPad hasta 1000 px, celular hasta 750 px.
    ========================================================== */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
-@media (max-width: 750px) {
-  .header { padding: 0 16px; }
-  .lang button { font-size: 12px; padding: 0 6px; }
+/* ---------------- iPad (751–1000 px) ----------------
+   Misma composición que en computador; cambian idiomas (EN/ES/FR/PT),
+   botones de proyecto más pequeños e íconos de redes de 22 px. */
+@media (max-width: 1000px) {
   .lang__long { display: none; }
   .lang__short { display: inline; }
-  .burger { width: 44px; height: 44px; }
+  .lang button { padding: 0 12px; }
+  .header { padding: 0 33px 0 18px; }
 
-  .hero__logo { width: 60vw; }
-  .hero__word { width: 50vw; margin-top: 4vw; }
-  .gallery { margin-top: 20vw; }
+  .cta { height: auto; gap: 3px; font-size: 10px; }
+  .cta__icon { width: 12px; height: 12px; }
 
-  .home-projects { width: 86vw; margin-left: 7vw; }
-  .title { font-size: 26px; line-height: 1.1; }
-  .cta { font-size: 10px; }
-  .project__img, .triptych { margin-top: 12px; }
-  .triptych { gap: 8px; }
+  .social a { width: 22px; height: 22px; }
+  .footer { padding: 0 33px 0 24px; }
 
-  .talk__line, .ribbon__item, .ribbon__sep { font-size: 8vw; }
+  .menu__nav a { font-size: 9vw; }
+}
+
+/* ---------------- Celular (hasta 750 px) ---------------- */
+@media (max-width: 750px) {
+  .header { height: 60px; padding: 0 9px 0 5px; }
+  .lang button { font-size: 12px; padding: 0 6px; }
+  .burger { width: 60px; height: 60px; }
+  .header__mark { width: 34px; }
+
+  /* Logo 80 % del ancho; galería de 197 px de alto */
+  .hero { padding-top: 31vw; }
+  .hero__logo { width: 80vw; }
+  .hero__word { width: 43.6vw; margin-top: 2vw; }
+  .gallery { --gallery-h: 197px; margin-top: 56vw; }
+  .gallery__track { gap: 20px; }
+  .gallery__next { right: 12px; width: 30px; }
+
+  /* Proyectos: columna de 85.6 % del ancho */
+  .home-projects { width: 85.6vw; margin-left: 7.2vw; }
+  .project { margin-top: 14vw; }
+  .project:first-child { margin-top: 11vw; }
+  .project--ribbon { margin-left: -7.2vw; }
+  .title { font-size: 18.7px; line-height: 1.1; letter-spacing: -.3px; }
+  .cta { margin-top: 3px; }
+  .project__img, .triptych { margin-top: 11px; }
+  .project:first-child .project__img { aspect-ratio: 334 / 248 !important; }   /* recorte de celular del original */
+  .triptych { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .triptych .project__img { aspect-ratio: 161 / 238 !important; }
+  .triptych .project__img:nth-child(3) { display: none; }
+
+  .talk { margin-top: 14vw; }
+  .ribbon { padding: 2.5vw 0; }
+  .ribbon__item, .talk__line { font-size: 9vw; }
+  .talk__line { margin-top: 4vw; }
+
   .menu__nav a { font-size: 12vw; }
-  .menu__close { right: 16px; }
+  .menu__close { right: 9px; top: 5px; }
 
-  .footer { height: auto; padding: 24px 16px; flex-direction: column-reverse; gap: 14px; font-size: 11px; text-align: center; }
+  .footer { height: auto; margin-top: 15vw; padding: 20px 9px 20px 23px; font-size: 10px; gap: 12px; }
+  .social { gap: 7px; }
+  .social a { width: 31px; height: 31px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

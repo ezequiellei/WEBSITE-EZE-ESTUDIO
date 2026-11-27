@@ -18,7 +18,7 @@ export const gallery = {
   ],
 };
 
-/* type: "project" (una imagen) o "triptych" (tres imágenes) */
+/* type: "project" (una imagen), "triptych" (tres imágenes) o "ribbon" (cinta negra en movimiento) */
 export const blocks = [
   {
     type: "project",
@@ -27,6 +27,10 @@ export const blocks = [
     href: "projectoalmenara/",
     ratio: "1086/652",
     image: { src: "fe9095_d33ab7151fe9412dae883fb19324a527~mv2.jpg", alt: "Almenara's studio" },
+  },
+  {
+    type: "ribbon",
+    text: "WE WORK IN THE FIELDS OF ARCHITECTURE, CONSTRUCTION, MANAGEMENT AND DESIGN.",
   },
   {
     type: "project",
@@ -50,10 +54,12 @@ export const blocks = [
   },
 ];
 
+/* Velocidad de las cintas negras, en píxeles por segundo */
+export const ribbonSpeed = 140;
+
 /* Cierre: cinta negra en movimiento + LET'S TALK! */
 export const talk = {
-  ribbon: "Looking to develop your new project?",
-  ribbonSpeed: 90, // píxeles por segundo
+  ribbon: "LOOKING TO DEVELOP YOUR NEW PROJECT?",
   button: "LET’S TALK!",
   href: "contact/",
 };

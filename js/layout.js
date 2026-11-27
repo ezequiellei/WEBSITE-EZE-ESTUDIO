@@ -3,11 +3,14 @@ import { site } from "./data/site.js";
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
 import { initReveal } from "./utils/reveal.js";
+import { getLang, localize, t } from "./utils/i18n.js";
 
 export function mount(html, { title } = {}) {
-  if (title) document.title = `${title} | EZE ESTUDIO`;
+  document.documentElement.lang = getLang();
+  if (title) document.title = `${t(title)} | EZE ESTUDIO`;
   document.getElementById("top").innerHTML = html;   // primero el contenido (el header mira el logo del hero)
-  renderHeader(document.getElementById("site-header"), site);
-  renderFooter(document.getElementById("site-footer"), site);
+  const s = localize(site);
+  renderHeader(document.getElementById("site-header"), s);
+  renderFooter(document.getElementById("site-footer"), s);
   initReveal();
 }

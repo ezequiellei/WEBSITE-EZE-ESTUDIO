@@ -1,13 +1,14 @@
 /* Header: idiomas, logo pequeño y menú de 3 rayas con pantalla blanca */
 import { img, href } from "../utils/media.js";
 import { burger, close } from "./icons.js";
+import { LANGS, getLang, setLang } from "../utils/i18n.js";
 
 export function renderHeader(root, site) {
   root.innerHTML = `
     <header class="header">
       <div class="lang" role="group" aria-label="Language">
         ${site.languages.map((l, i) => `
-          <button aria-pressed="${i === 0}">
+          <button data-lang="${LANGS[i]}" aria-pressed="${LANGS[i] === getLang()}">
             <span class="lang__long">${l.long}</span><span class="lang__short">${l.short}</span>
           </button>`).join("")}
       </div>
@@ -37,10 +38,10 @@ export function renderHeader(root, site) {
   root.querySelector(".menu__close").addEventListener("click", () => toggle(false));
   document.addEventListener("keydown", e => e.key === "Escape" && toggle(false));
 
-  // Idiomas (por ahora solo visual)
-  const langs = root.querySelectorAll(".lang button");
-  langs.forEach(b => b.addEventListener("click", () =>
-    langs.forEach(x => x.setAttribute("aria-pressed", x === b))));
+  // Idiomas: cambia todo el sitio y lo recuerda en las demás páginas
+  root.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.lang !== getLang()) setLang(b.dataset.lang);
+  }));
 
   // En el home el logo pequeño aparece solo después de pasar el logo grande
   const heroLogo = document.querySelector(".hero__logo");

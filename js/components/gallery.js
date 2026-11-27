@@ -12,7 +12,7 @@ export function renderGallery({ items }) {
     <section class="gallery" aria-label="Selected images">
       <div class="gallery__track">
         ${all.map((g, i) => `
-          <div class="gallery__item" style="width:${g.w}px">
+          <div class="gallery__item" style="aspect-ratio:${g.w} / 273">
             <img src="${img(g.src, 1000)}" alt="" ${i >= items.length ? 'aria-hidden="true"' : ""}>
           </div>`).join("")}
       </div>
@@ -24,7 +24,9 @@ export function initGallery({ items, speed }) {
   const el = document.querySelector(".gallery");
   if (!el) return;
   const track = el.querySelector(".gallery__track");
-  const setWidth = items.reduce((s, g) => s + g.w + GAP, 0); // largo de una vuelta
+  // largo de una vuelta = un tercio de la fila (la lista está repetida 3 veces)
+  let setWidth = (track.scrollWidth + GAP) / 3;
+  addEventListener("resize", () => setWidth = (track.scrollWidth + GAP) / 3);
 
   let x = -117;            // posición inicial igual al original
   let target = null;       // destino cuando se usa la flecha
@@ -36,11 +38,10 @@ export function initGallery({ items, speed }) {
 
   // Flecha: avanza hasta la siguiente imagen
   el.querySelector(".gallery__next").addEventListener("click", () => {
-    let acc = 0;
     const pos = -x;
-    for (const g of [...items, ...items]) {
-      acc += g.w + GAP;
-      if (acc > pos + 1) { target = -acc; break; }
+    for (const item of track.children) {
+      const edge = item.offsetLeft + item.offsetWidth + GAP;
+      if (edge > pos + 1) { target = -edge; break; }
     }
   });
 

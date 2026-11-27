@@ -14,11 +14,12 @@
 /* ---------- Galería: 273 px de alto, 21 px entre fotos ---------- */
 .gallery {
   position: relative; overflow: hidden;
-  height: 273px;
+  height: var(--gallery-h, 273px);
   margin-top: 18.4vw;
 }
 .gallery__track { display: flex; gap: 21px; height: 100%; will-change: transform; }
 .gallery__item { flex: none; height: 100%; }
+.gallery__item img { height: 100%; }
 .gallery__next {
   position: absolute; right: 33.5px; top: calc(50% - 11px);
   width: 34px; height: 22px; padding: 0;
@@ -53,10 +54,12 @@
 
 .ribbon { overflow: hidden; background: var(--black); color: var(--white); padding: 1.2vw 0; }
 .ribbon__track { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
-.ribbon__item, .ribbon__sep {
+.ribbon__item {
+  padding-right: 1.2em;                 /* espacio entre repeticiones (sin guión) */
   font-weight: 700; font-size: 4.75vw; line-height: 1.2; letter-spacing: -.04em;
 }
-.ribbon__sep { padding: 0 .5em; }
+/* La cinta entre proyectos ocupa todo el ancho de la pantalla */
+.project--ribbon { margin-left: -11.8vw; width: 100vw; }
 
 .talk__line {
   margin-top: 2.4vw;

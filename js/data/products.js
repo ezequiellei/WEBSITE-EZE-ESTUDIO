@@ -3,19 +3,18 @@
    Misma estructura que los proyectos (ver js/data/projects.js):
    la página del producto usa la misma retícula de 12 columnas.
 
-   ⚠ Los 4 productos de abajo son EJEMPLOS para ver la disposición.
-     Reemplázalos con los productos reales: nombre, precio, fotos y texto.
-     Si una imagen está vacía (img: "") se muestra un recuadro gris.
+   Falta por producto: precio, material, medidas, fotos y descripción.
+   Si una imagen está vacía (img: "") se muestra un recuadro gris.
    ========================================================== */
 
-const example = (n) => ({
-  slug: `producto-0${n}`,
-  title: `Product 0${n}`,
-  price: "COP —",
+const product = (slug, title) => ({
+  slug,
+  title,
+  price: "",
   category: "objects",
   thumb: "",
-  info: [`Product 0${n}`, "Material", "Dimensions", "", "COP —"],
-  buy: { label: "BUY", href: "mailto:info@ezeestudio.co?subject=Product%200" + n },
+  info: [title, "Material", "Dimensions"],
+  buy: { label: "BUY", href: `mailto:info@ezeestudio.co?subject=${encodeURIComponent(title)}` },
   rows: [
     [
       { info: true, col: 1, span: 4, align: "right", valign: "end" },
@@ -24,18 +23,19 @@ const example = (n) => ({
     [
       { img: "", col: 1, span: 4, ratio: "296/397" },
       { img: "", col: 5, span: 4, ratio: "299/397" },
-      { col: 9, span: 4, valign: "end", text: [
-        "Product description. Materials, process and the story behind the piece.",
-      ] },
+      { col: 9, span: 4, valign: "end", text: ["Product description."] },
     ],
   ],
 });
 
-export const products = [example(1), example(2), example(3), example(4)];
-
-/* Filtros de la página SHOP (igual que en WORK) */
-export const shopFilters = [
-  { id: "objects", label: "Objects" },
+export const products = [
+  product("garra-pata-stool", "Garra-pata Stool"),
+  product("cuadrupedo-stool", "Cuadrúpedo Stool"),
+  product("tripode-stool", "Trípode Stool"),
+  product("producto-04", "Coming soon"),   // 4.º producto: nombre por definir
 ];
+
+/* SHOP no muestra filtros */
+export const shopFilters = [];
 
 export const getProduct = (slug) => products.find(p => p.slug === slug);

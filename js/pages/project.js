@@ -4,13 +4,14 @@ import { mount } from "../layout.js";
 import { getProject } from "../data/projects.js";
 import { getProduct } from "../data/products.js";
 import { renderProject, initSliders } from "../components/projectView.js";
+import { localize, t } from "../utils/i18n.js";
 
 const { project, product } = document.body.dataset;
-const item = project ? getProject(project) : getProduct(product);
+const item = localize(project ? getProject(project) : getProduct(product));
 
 if (item) {
   mount(renderProject(item), { title: item.title });
   initSliders();
 } else {
-  mount(`<section class="work"><h2 class="h2">Not found</h2></section>`);
+  mount(`<section class="work"><h2 class="h2">${t("Not found")}</h2></section>`);
 }

@@ -48,7 +48,8 @@
   height: 38px; padding: 0; background: none; border: 0; cursor: pointer;
   font-size: 16px; font-weight: 400; color: var(--black);
 }
-.work__filters button[aria-pressed="true"] { font-weight: 700; }
+.work__filters button[aria-pressed="true"],
+.work__filters button:hover { font-weight: 700; }
 
 .work__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.85vw 3.1vw; margin-top: 24px; }
 .card__img { aspect-ratio: 305 / 385; overflow: hidden; opacity: .8; transition: opacity .2s ease-in-out; }
@@ -97,19 +98,28 @@
 /* Producto: botón de compra bajo la ficha */
 .pinfo__buy { margin-top: 1.5em; font-weight: 700; }
 
-/* ---------- Celular ---------- */
-@media (max-width: 760px) {
-  :root { --small: 12px; --pgap: 16px; }
-  .prow { grid-template-columns: 1fr; row-gap: 16px; }
+/* ---------- Celular (hasta 750 px; medidas del original a 390 px) ----------
+   Proyectos en una sola columna de 88 % del ancho, texto de 14 px,
+   la ficha del proyecto sigue alineada a la derecha. */
+@media (max-width: 750px) {
+  :root { --small: 14px; --page: 88vw; --pgap: 32px; }
+  .prow { grid-template-columns: 1fr; row-gap: 32px; }
   .prow > * { grid-column: 1 / -1 !important; align-self: start !important; }
-  .pinfo--right { text-align: left; }
-  .work__grid { grid-template-columns: 1fr 1fr; }
-  .work__filters { flex-direction: row; justify-content: flex-end; gap: 14px; margin-right: 0; }
+  .pimg__frame { width: 100% !important; }
+
+  .work { width: 90vw; margin-left: 5vw; }
+  .work__grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .work__filters { flex-direction: row; justify-content: flex-end; gap: 14px; }
   .work__filters button { font-size: 13px; }
-  .about { grid-template-columns: 1fr; margin: 20px 4vw 0; row-gap: 20px; }
+  .card__title { opacity: 1; font-size: 12px; }
+
+  .about { grid-template-columns: 1fr; margin: 20px 5.6vw 0; row-gap: 24px; }
   .about__text { font-size: 15px; }
-  .contact { margin: 40px 16px 0; }
+
+  .contact { margin: 40px 23px 0; }
   .contact__lines { font-size: 26px; }
   .contact__note { margin-top: 60px; font-size: 13px; }
-  .card__title { opacity: 1; }
+
+  .cv__close { right: 9px; }
 }
+.work__filters--empty { height: 0; }

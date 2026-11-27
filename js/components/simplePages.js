@@ -1,6 +1,7 @@
 /* About y Contact */
 import { img, href } from "../utils/media.js";
 import { close } from "./icons.js";
+import { t } from "../utils/i18n.js";
 
 /* ---------- About: nombre en azul al pasar el mouse; al hacer clic abre la hoja de vida ---------- */
 export const renderAbout = (a) => `
@@ -15,7 +16,7 @@ export const renderAbout = (a) => `
   <div class="cv" role="dialog" aria-label="CV" aria-hidden="true">
     <button class="cv__close" aria-label="Close">${close}</button>
     <iframe class="cv__frame" title="CV — ${a.name}"></iframe>
-    <a class="cv__open link-blue" href="${href(a.cv)}" target="_blank" rel="noopener">OPEN PDF</a>
+    <a class="cv__open link-blue" href="${href(a.cv)}" target="_blank" rel="noopener">${t("OPEN PDF")}</a>
   </div>`;
 
 export function initAbout() {

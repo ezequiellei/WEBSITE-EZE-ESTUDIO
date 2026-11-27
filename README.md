@@ -61,6 +61,17 @@ y pon sus slugs en `PRODUCTS` dentro de `tools/crear_paginas.py`; luego corre `p
 
 Al hacer clic en el nombre en ABOUT se abre `assets/cv/CV-Ezequiel-Leibovich.pdf`. Pon ahí el PDF.
 
+## Idiomas
+
+Los botones English / Español / Français / Português cambian todo el sitio y el idioma se recuerda
+al pasar de una página a otra. Las traducciones están en `js/data/translations.js`
+(texto en inglés → versión en cada idioma). Un texto que no esté ahí se muestra en inglés.
+
+## Celular y iPad
+
+Mismos cortes que el sitio original en Wix: iPad hasta 1000 px y celular hasta 750 px
+(`css/responsive.css` y el final de `css/pages.css`).
+
 ## Imágenes
 
 Hoy se cargan desde Wix. Para usar imágenes propias, ponlas en `assets/img/` y reemplaza el id por la ruta,
@@ -69,5 +80,4 @@ por ejemplo `"assets/img/lv-01.jpg"`.
 ## Pendiente
 
 - Pasar las imágenes a `assets/img/`.
-- Traducciones ES / FR / PT (los botones solo cambian el estado visual).
 - Filtros Design y Publications de WORK: no hay proyectos con esas categorías todavía (muestran "WIP").
