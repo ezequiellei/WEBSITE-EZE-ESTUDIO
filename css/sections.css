@@ -48,20 +48,32 @@
 .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3vw; margin-top: 1.74vw; }
 .triptych .project__img { margin-top: 0; }
 
-/* ---------- Feel connected / LET'S TALK! ---------- */
+/* ---------- Cinta negra + LET'S TALK! ---------- */
 .talk { margin-top: 4.6vw; text-align: center; }
-.talk__line {
-  font-weight: 700;
-  font-size: 4.75vw;            /* 68.4 px a 1440 */
-  line-height: 1.36;
-  color: var(--black);
+
+.ribbon { overflow: hidden; background: var(--black); color: var(--white); padding: 1.2vw 0; }
+.ribbon__track { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+.ribbon__item, .ribbon__sep {
+  font-weight: 700; font-size: 4.75vw; line-height: 1.2; letter-spacing: -.04em;
 }
-.talk__line--1 { letter-spacing: -.06em; }
+.ribbon__sep { padding: 0 .5em; }
+
+.talk__line {
+  margin-top: 2.4vw;
+  font-weight: 700; font-size: 4.75vw; line-height: 1.36; color: var(--black);
+}
 .talk__line a { transition: color .1s ease-in-out; }
 .talk__line a:hover { color: var(--blue); }
 
-/* Animación: se descubre de izquierda a derecha */
+/* LET'S TALK! se descubre de izquierda a derecha (1,5 s, como el original) */
 .talk__line { clip-path: inset(0 100% 0 0); }
-.talk.is-in .talk__line--1 { animation: reveal 3s linear forwards; }
-.talk.is-in .talk__line--2 { animation: reveal 1.5s linear 3s forwards; }
+.talk.is-in .talk__line { animation: reveal 1.5s linear forwards; }
 @keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Animación de entrada del logo (igual al original) ----------
+   Logo: aparece suave en 1,2 s.
+   ESTUDIO: se descubre de izquierda a derecha en 1,2 s, medio segundo después. */
+.hero__logo { animation: fade-in 1.2s cubic-bezier(.445, .05, .55, .95) both; }
+.hero__word { animation: reveal-word 1.2s cubic-bezier(.645, .045, .355, 1) .5s both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-word { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

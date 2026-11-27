@@ -50,9 +50,10 @@ export const blocks = [
   },
 ];
 
-/* Cierre animado */
+/* Cierre: cinta negra en movimiento + LET'S TALK! */
 export const talk = {
-  title: "Feel connected with our work?",
+  ribbon: "Looking to develop your new project?",
+  ribbonSpeed: 90, // píxeles por segundo
   button: "LET’S TALK!",
   href: "contact/",
 };

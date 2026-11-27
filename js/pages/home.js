@@ -14,4 +14,4 @@ mount([
 ].join(""), { title: "Home" });
 
 initGallery(gallery);
-initTalk();
+initTalk(talk);

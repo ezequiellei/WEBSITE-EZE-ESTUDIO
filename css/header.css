@@ -49,7 +49,8 @@
   padding: 10px 0;            /* caja de 138 px como el original */
   color: var(--black);
 }
-.menu__nav a:hover { opacity: .6; }
+.menu__nav a { transition: color .1s ease-in-out; }
+.menu__nav a:hover { color: var(--blue); }
 .menu__close {
   position: absolute; top: 14px; right: 53px;
   width: 50px; height: 50px; padding: 2px;

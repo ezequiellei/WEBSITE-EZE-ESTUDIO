@@ -10,7 +10,6 @@
   font-weight: 700; font-size: 16px;
 }
 .social { display: flex; gap: 18px; }
-.social a { display: grid; place-items: center; width: 39px; height: 39px; }
-.social svg { width: 26px !important; height: 26px !important; }
-.social a:hover { opacity: .5; }
-.social svg { width: 100%; height: 100%; }
+.social a { display: block; width: 39px; height: 39px; }
+.social img { width: 100%; height: 100%; object-fit: contain; }
+.social a:hover { opacity: .6; }
