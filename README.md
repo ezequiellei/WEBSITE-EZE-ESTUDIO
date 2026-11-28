@@ -61,6 +61,12 @@ y pon sus slugs en `PRODUCTS` dentro de `tools/crear_paginas.py`; luego corre `p
 
 Al hacer clic en el nombre en ABOUT se abre `assets/cv/CV-Ezequiel-Leibovich.pdf`. Pon ahí el PDF.
 
+## Logo animado de entrada
+
+`assets/video/logo-animado.mp4` (recortado del video de 1920 × 1080: solo la parte hasta que el
+logo queda completo, a los 4,9 s). Se reproduce una vez al entrar al home y queda quieto;
+luego aparecen los idiomas y el menú. Para cambiarlo, reemplaza ese archivo.
+
 ## Idiomas
 
 Los botones English / Español / Français / Português cambian todo el sitio y el idioma se recuerda

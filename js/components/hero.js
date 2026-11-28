@@ -6,7 +6,7 @@ import { img, root } from "../utils/media.js";
 
 export function renderHero(site) {
   return `
-    <section class="hero">
+    <section class="hero ${site.logoVideo ? "hero--video" : ""}">
       ${site.logoVideo ? `
         <video class="hero__video" muted playsinline autoplay preload="auto" aria-label="EZE ESTUDIO">
           <source src="${root()}${site.logoVideo}" type="video/mp4">
@@ -25,6 +25,7 @@ export function initHero() {
 
   const fallback = () => {
     video.remove();
+    document.querySelector(".hero").classList.remove("hero--video");
     document.querySelector(".hero__static").hidden = false;
     done();
   };

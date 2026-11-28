@@ -11,8 +11,12 @@
 .hero__static { display: flex; flex-direction: column; align-items: center; }
 .hero__static[hidden] { display: none; }
 
-/* Video del logo animado: mismo ancho que el logo + ESTUDIO del original */
-.hero__video { display: block; width: 22vw; height: auto; background: var(--white); }
+/* Video del logo animado (544 × 642, recortado del video de 1920 × 1080).
+   Ancho calculado para que el logo + ESTUDIO midan lo mismo que en el original
+   (290 px a 1440 px de pantalla). multiply funde el fondo blanco del video con la página. */
+.hero__video { display: block; width: 21.8vw; aspect-ratio: 544 / 642; height: auto; mix-blend-mode: multiply; }
+.hero--video { padding-top: calc(8.33vw - 12px - .8vw); }
+.hero--video + .gallery { margin-top: 15.7vw; }
 
 .hero__logo { width: 18.9vw; height: auto; aspect-ratio: 917 / 909; }
 .hero__word { width: 20.1vw; height: auto; aspect-ratio: 10 / 1; margin-top: 1.33vw; }
