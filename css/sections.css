@@ -53,7 +53,10 @@
   font-size: 12px; line-height: 1.4; color: var(--black);
 }
 .cta__icon { width: 20px; height: 20px; flex: none; }
-.cta__icon svg { width: 100%; height: 100%; fill: var(--black); }
+.cta__icon svg { width: 100%; height: 100%; fill: var(--black); transition: fill .1s ease-in-out; }
+.cta { transition: color .1s ease-in-out; }
+.cta:hover { color: var(--blue); }
+.cta:hover .cta__icon svg { fill: var(--blue); }
 
 .project__img { display: block; overflow: hidden; margin-top: 1.74vw; }
 .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3vw; margin-top: 1.74vw; }
