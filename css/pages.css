@@ -52,9 +52,9 @@
 .work__filters button:hover { font-weight: 700; }
 
 .work__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.85vw 3.1vw; margin-top: 24px; }
-/* Fotos en blanco y negro al 70 %; a color y completas al pasar el mouse */
+/* Fotos en blanco y negro al 85 %; a color y completas al pasar el mouse */
 .card__img { aspect-ratio: 305 / 385; overflow: hidden; }
-.card__img img { filter: grayscale(1); opacity: .7; transition: filter .4s ease-in-out, opacity .4s ease-in-out; }
+.card__img img { filter: grayscale(1); opacity: .85; transition: filter .4s ease-in-out, opacity .4s ease-in-out; }
 .card:hover .card__img img, .card:focus-visible .card__img img { filter: grayscale(0); opacity: 1; }
 .card__title {
   margin-top: 5px; font-size: max(11px, .93vw); font-weight: 400; line-height: 1;
