@@ -1,6 +1,5 @@
 /* Header: idiomas, logo pequeño y menú de 3 rayas con pantalla blanca */
 import { img, href } from "../utils/media.js";
-import { burger, close } from "./icons.js";
 import { LANGS, getLang, setLang } from "../utils/i18n.js";
 
 export function renderHeader(root, site) {
@@ -15,11 +14,12 @@ export function renderHeader(root, site) {
       <a class="header__mark" href="${href("")}" aria-label="EZE ESTUDIO — home">
         <img src="${img(site.logo, 200)}" alt="EZE ESTUDIO">
       </a>
-      <button class="burger" aria-label="Menu" aria-expanded="false">${burger}</button>
+      <button class="burger" aria-label="Menu" aria-expanded="false">
+        <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+      </button>
     </header>
 
     <div class="menu" role="dialog" aria-label="Menu" aria-hidden="true">
-      <button class="menu__close" aria-label="Close">${close}</button>
       <nav class="menu__nav">
         ${site.nav.map(n => `<a href="${href(n.href)}">${n.label}</a>`).join("")}
       </nav>
@@ -32,10 +32,11 @@ export function renderHeader(root, site) {
     menu.classList.toggle("open", open);
     menu.setAttribute("aria-hidden", !open);
     btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Close" : "Menu");
     document.body.style.overflow = open ? "hidden" : "";
   };
-  btn.addEventListener("click", () => toggle(true));
-  root.querySelector(".menu__close").addEventListener("click", () => toggle(false));
+  // El mismo botón abre y cierra: las tres rayas se transforman en X y viceversa
+  btn.addEventListener("click", () => toggle(!menu.classList.contains("open")));
   document.addEventListener("keydown", e => e.key === "Escape" && toggle(false));
 
   // Idiomas: cambia todo el sitio y lo recuerda en las demás páginas

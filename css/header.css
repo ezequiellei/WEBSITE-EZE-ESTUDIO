@@ -25,12 +25,24 @@
 .header__mark img { height: auto; }
 .header__mark.is-hidden { opacity: 0; visibility: hidden; }
 
+/* Menú: tres rayas que se transforman en X (mismas medidas que el ícono original:
+   rayas de 47.7 × 2.9 px separadas 12.4 px, en un botón de 60 × 60 px) */
 .burger {
-  justify-self: end;
+  justify-self: end; position: relative; z-index: 110;   /* queda por encima del menú abierto */
   width: 60px; height: 60px; padding: 0;
   background: none; border: 0; cursor: pointer;
 }
-.burger svg, .menu__close svg { width: 100%; height: 100%; fill: var(--black); }
+.burger__line {
+  position: absolute; left: 6.15px; width: 47.7px; height: 2.9px;
+  background: var(--black);
+  transition: transform .5s cubic-bezier(.645, .045, .355, 1), opacity .3s ease;
+}
+.burger__line:nth-child(1) { top: 16.15px; }
+.burger__line:nth-child(2) { top: 28.55px; }
+.burger__line:nth-child(3) { top: 40.95px; }
+.burger[aria-expanded="true"] .burger__line:nth-child(1) { transform: translateY(12.4px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger__line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.burger[aria-expanded="true"] .burger__line:nth-child(3) { transform: translateY(-12.4px) rotate(-45deg); }
 
 /* ---------- Menú: pantalla blanca, enlaces centrados ---------- */
 .menu {
@@ -51,8 +63,3 @@
 }
 .menu__nav a { transition: color .1s ease-in-out; }
 .menu__nav a:hover { color: var(--blue); }
-.menu__close {
-  position: absolute; top: 14px; right: 53px;
-  width: 50px; height: 50px; padding: 2px;
-  background: none; border: 0; cursor: pointer;
-}
