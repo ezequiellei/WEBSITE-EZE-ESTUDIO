@@ -8,6 +8,12 @@
   display: flex; flex-direction: column; align-items: center;
   padding-top: calc(8.33vw - 12px);       /* logo a 188 px del borde superior */
 }
+.hero__static { display: flex; flex-direction: column; align-items: center; }
+.hero__static[hidden] { display: none; }
+
+/* Video del logo animado: mismo ancho que el logo + ESTUDIO del original */
+.hero__video { display: block; width: 22vw; height: auto; background: var(--white); }
+
 .hero__logo { width: 18.9vw; height: auto; aspect-ratio: 917 / 909; }
 .hero__word { width: 20.1vw; height: auto; aspect-ratio: 10 / 1; margin-top: 1.33vw; }
 
@@ -80,3 +86,10 @@
 .hero__word { animation: reveal-word 1.2s cubic-bezier(.645, .045, .355, 1) .5s both; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes reveal-word { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Entrada del home ----------
+   Mientras corre el logo animado, los idiomas y el menú están ocultos;
+   aparecen suavemente cuando termina. */
+.page-home .lang, .page-home .burger { transition: opacity .6s ease; }
+.page-home:not(.intro-done) .lang,
+.page-home:not(.intro-done) .burger { opacity: 0; pointer-events: none; }

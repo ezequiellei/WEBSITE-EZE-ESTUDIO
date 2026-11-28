@@ -44,7 +44,7 @@ export function renderHeader(root, site) {
   }));
 
   // En el home el logo pequeño aparece solo después de pasar el logo grande
-  const heroLogo = document.querySelector(".hero__logo");
+  const heroLogo = document.querySelector(".hero");
   const mark = root.querySelector(".header__mark");
   if (heroLogo) {
     mark.classList.add("is-hidden");

@@ -1,7 +1,7 @@
 import { mount } from "../layout.js";
 import { site } from "../data/site.js";
 import { gallery, blocks, talk, ribbonSpeed } from "../data/home.js";
-import { renderHero } from "../components/hero.js";
+import { renderHero, initHero } from "../components/hero.js";
 import { renderGallery, initGallery } from "../components/gallery.js";
 import { renderBlocks } from "../components/blocks.js";
 import { renderTalk, initTalk } from "../components/talk.js";
@@ -15,6 +15,7 @@ mount([
   renderTalk(localize(talk)),
 ].join(""), { title: "Home" });
 
+initHero();
 initGallery(gallery);
 initRibbons(ribbonSpeed);
 initTalk();

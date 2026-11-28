@@ -40,7 +40,7 @@ def write(path, html):
     path.write_text(html, encoding="utf-8")
     print("✓", path.relative_to(ROOT))
 
-write(ROOT / "index.html", page("", "Home", "home"))
+write(ROOT / "index.html", page("", "Home", "home", ' class="page-home"'))
 write(ROOT / "work/index.html", page("../", "Work", "work"))
 for p in SIMPLE:
     write(ROOT / p / "index.html", page("../", p.capitalize(), "simple", f' data-page="{p}"'))

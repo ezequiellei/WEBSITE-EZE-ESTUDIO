@@ -7,6 +7,9 @@ export const site = {
   /* El PNG del logo tiene margen blanco; el original lo recorta así: */
   logoCrop: "x_372,y_371,w_917,h_909",
   wordmark: "fe9095_9631c07a33fa42e68c22a7eb1f71d8bf~mv2.png",
+  /* Logo animado de entrada (home). Pon el video en esta ruta.
+     Si no está, se muestra el logo fijo. */
+  logoVideo: "assets/video/logo-animado.mp4",
   nav: [
     { label: "WORK", href: "work/" },
     { label: "ABOUT", href: "about/" },
