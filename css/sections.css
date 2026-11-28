@@ -94,6 +94,6 @@
 /* ---------- Entrada del home ----------
    Mientras corre el logo animado, los idiomas y el menú están ocultos;
    aparecen suavemente cuando termina. */
-.page-home .lang, .page-home .burger { transition: opacity .6s ease; }
+.page-home .lang, .page-home .burger { transition: opacity 1.4s ease-in-out; }
 .page-home:not(.intro-done) .lang,
 .page-home:not(.intro-done) .burger { opacity: 0; pointer-events: none; }

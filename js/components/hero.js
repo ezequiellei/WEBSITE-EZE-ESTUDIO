@@ -29,6 +29,8 @@ export function initHero() {
     document.querySelector(".hero__static").hidden = false;
     done();
   };
+  video.playbackRate = 1.15;                                   // un poco más rápido que el original
+  video.addEventListener("loadedmetadata", () => video.playbackRate = 1.15);
   video.addEventListener("ended", done);                       // queda en el último cuadro
   video.querySelector("source").addEventListener("error", fallback);
   video.play?.().catch(() => {});                              // por si el navegador no lo inicia solo
