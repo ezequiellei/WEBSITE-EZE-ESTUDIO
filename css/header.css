@@ -26,20 +26,20 @@
 .header__mark.is-hidden { opacity: 0; visibility: hidden; }
 
 /* Menú: tres rayas que se transforman en X (mismas medidas que el ícono original:
-   rayas de 47.7 × 5.5 px separadas 12.4 px, en un botón de 60 × 60 px) */
+   rayas de 47.7 × 4 px separadas 12.4 px, en un botón de 60 × 60 px) */
 .burger {
   justify-self: end; position: relative; z-index: 110;   /* queda por encima del menú abierto */
   width: 60px; height: 60px; padding: 0;
   background: none; border: 0; cursor: pointer;
 }
 .burger__line {
-  position: absolute; left: 6.15px; width: 47.7px; height: 5.5px;
+  position: absolute; left: 6.15px; width: 47.7px; height: 4px;
   background: var(--black);
   transition: transform .5s cubic-bezier(.645, .045, .355, 1), opacity .3s ease;
 }
-.burger__line:nth-child(1) { top: 14.85px; }
-.burger__line:nth-child(2) { top: 27.25px; }
-.burger__line:nth-child(3) { top: 39.65px; }
+.burger__line:nth-child(1) { top: 15.6px; }
+.burger__line:nth-child(2) { top: 28px; }
+.burger__line:nth-child(3) { top: 40.4px; }
 .burger[aria-expanded="true"] .burger__line:nth-child(1) { transform: translateY(12.4px) rotate(45deg); }
 .burger[aria-expanded="true"] .burger__line:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .burger[aria-expanded="true"] .burger__line:nth-child(3) { transform: translateY(-12.4px) rotate(-45deg); }
