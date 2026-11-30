@@ -18,4 +18,4 @@ mount([
 initHero();
 initGallery(gallery);
 initRibbons(ribbonSpeed);
-initTalk();
+initTalk(localize(talk));

@@ -57,7 +57,7 @@
 
   .talk { margin-top: 14vw; }
   .ribbon { padding: 2.5vw 0; }
-  .ribbon__item, .talk__line { font-size: 9vw; }
+  .ribbon__item, .talk__line, .talk__type { font-size: 9vw; }
   .talk__line { margin-top: 4vw; }
 
   .menu__nav a { font-size: 12vw; }
@@ -70,5 +70,6 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
   .talk__line, .hero__word { clip-path: none; animation: none !important; }
+  .talk__caret { display: none; }
   .hero__logo { animation: none; }
 }

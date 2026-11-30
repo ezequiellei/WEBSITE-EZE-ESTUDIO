@@ -1,5 +1,5 @@
 /* Galería del home: movimiento continuo hacia la izquierda (50 px/s, como el original),
-   se detiene al pasar el mouse y tiene flecha "siguiente" a la derecha. */
+   nunca se detiene y tiene flecha "siguiente" a la derecha. */
 import { img } from "../utils/media.js";
 import { nextArrow } from "./icons.js";
 
@@ -30,11 +30,8 @@ export function initGallery({ items, speed }) {
 
   let x = -117;            // posición inicial igual al original
   let target = null;       // destino cuando se usa la flecha
-  let paused = false;
   let last = performance.now();
 
-  el.addEventListener("mouseenter", () => paused = true);
-  el.addEventListener("mouseleave", () => paused = false);
 
   // Flecha: avanza hasta la siguiente imagen
   el.querySelector(".gallery__next").addEventListener("click", () => {
@@ -51,7 +48,7 @@ export function initGallery({ items, speed }) {
     if (target !== null) {
       x += (target - x) * Math.min(1, dt * 8);
       if (Math.abs(target - x) < 0.5) { x = target; target = null; }
-    } else if (!paused) {
+    } else {
       x -= speed * dt;
     }
     if (x <= -setWidth) { x += setWidth; if (target !== null) target += setWidth; }
