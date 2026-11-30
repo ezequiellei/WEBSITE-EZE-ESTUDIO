@@ -45,13 +45,13 @@
 .title {                                  /* Helvetica Bold 30/33, negro */
   font-weight: 700; font-size: 30px; line-height: 33px;
   letter-spacing: -.6px; color: var(--black);
+  -webkit-text-stroke: .6px currentColor;      /* más grueso que la negrita normal */
 }
 
 .cta {                                    /* ● EXPLORE THE PROJECT */
   display: flex; width: max-content; align-items: center; gap: 5px;
   height: 22px; margin-top: 6px;
-  font-size: 13px; font-weight: 700; letter-spacing: .03em; line-height: 1.4; color: var(--black);
-  -webkit-text-stroke: .35px currentColor;     /* un poco más grueso que la negrita normal */
+  font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1.4; color: var(--black);
 }
 .cta__icon { width: 22px; height: 22px; flex: none; }
 .cta__icon svg { width: 100%; height: 100%; fill: var(--black); transition: fill .1s ease-in-out; }
