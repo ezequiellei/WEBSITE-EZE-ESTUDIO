@@ -32,8 +32,11 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         result = {}
         for path in PAGES:
-            pg.goto(f"https://www.ezeestudio.co/{path}", wait_until="networkidle", timeout=90000)
-            pg.wait_for_timeout(2500)
+            try:
+                pg.goto(f"https://www.ezeestudio.co/{path}", wait_until="load", timeout=90000)
+            except Exception as e:
+                print("aviso", path, e)
+            pg.wait_for_timeout(3500)
             H = pg.evaluate("document.documentElement.scrollHeight")
             for y in range(0, H + 800, 400):                      # baja de a poco: carga fotos y animaciones
                 pg.evaluate(f"scrollTo(0,{y})"); pg.wait_for_timeout(250)
