@@ -10,6 +10,17 @@ const TO_PROJECT = ".card, .project__img, .cta";
 /* Donde el texto se pone azul al pasar el mouse, la bola también */
 const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue";
 
+/* Desplazamiento lento y suave hasta "to" en "ms" milisegundos */
+function slowScroll(to, ms) {
+  const from = scrollY, start = performance.now();
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;  // suave al inicio y al final
+  (function step(now) {
+    const t = Math.min((now - start) / ms, 1);
+    scrollTo(0, from + (to - from) * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+
 /* Zona de arriba del home: desde el inicio hasta la galería, sin contar el header */
 function inIntroZone(e, el) {
   const gallery = document.querySelector(".gallery");
@@ -24,7 +35,7 @@ export function initCursor() {
   const dot = document.createElement("div");
   dot.className = "cursor";
   dot.setAttribute("aria-hidden", "true");
-  dot.innerHTML = `<svg viewBox="0 0 24 40"><path d="M12 2v34M2 26l10 10 10-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  dot.innerHTML = `<svg viewBox="0 0 24 26"><path d="M12 3v19M4 14l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.body.appendChild(dot);
   document.documentElement.classList.add("has-cursor");
 
@@ -45,7 +56,7 @@ export function initCursor() {
     const el = e.target instanceof Element ? e.target : null;
     if (!inIntroZone(e, el)) return;
     const top = document.querySelector(".gallery").getBoundingClientRect().top + scrollY - 120;
-    scrollTo({ top, behavior: "smooth" });
+    slowScroll(top, 1600);
   });
   document.addEventListener("mouseleave", () => { visible = false; dot.classList.remove("is-visible"); });
 

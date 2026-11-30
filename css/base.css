@@ -58,7 +58,7 @@ main { flex: 1; }
 
 /* Flecha hacia abajo (parte de arriba del home) */
 .cursor svg {
-  position: absolute; left: -12px; top: -20px; width: 24px; height: 40px; color: var(--black);
+  position: absolute; left: -12px; top: -13px; width: 24px; height: 26px; color: var(--black);
   opacity: 0; transform: translateY(-8px) scale(.6);
   transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
 }
