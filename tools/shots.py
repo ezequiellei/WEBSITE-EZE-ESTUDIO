@@ -3,12 +3,9 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("BASE", "http://localhost:8000/")
 REF = os.environ.get("REF")  # si se define, también captura el original
 VIEWS = [
-  ("p320", 320, 568, True), ("p375", 375, 667, True), ("p390", 390, 844, True), ("p430", 430, 932, True),
-  ("t768", 768, 1024, True), ("t1024l", 1024, 768, True), ("t1180l", 1180, 820, True),
-  ("d1280", 1280, 720, False), ("d1440", 1440, 900, False), ("d1920", 1920, 1080, False), ("d2560", 2560, 1440, False),
-  ("p844l", 844, 390, True),
+  ("p390", 390, 844, True), ("t768", 768, 1024, True), ("p844l", 844, 390, True), ("d2560", 2560, 1440, False),
 ]
-PAGES = os.environ.get("PAGES", ",work/,about/,contact/,shop/,helsinkimuseum/,projectoalmenara/,shop/garra-pata-stool/").split(",")
+PAGES = os.environ.get("PAGES", ",work/,contact/,helsinkimuseum/").split(",")
 os.makedirs("out", exist_ok=True)
 JS = r"""() => {
   const vw = document.documentElement.clientWidth, out = [];
