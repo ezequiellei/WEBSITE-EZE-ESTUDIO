@@ -21,6 +21,17 @@
 .lang button[aria-pressed="true"] { color: var(--black); }
 .lang__short { display: none; }
 
+/* Al pasar el mouse: el idioma se pone en negrita (y negro).
+   El ::after reserva el ancho de la versión en negrita para que los demás idiomas no se muevan. */
+.lang button { transition: color .15s ease; }
+.lang button:hover { color: var(--black); font-weight: 700; }
+.lang__long, .lang__short { flex-direction: column; align-items: center; }
+.lang__long { display: inline-flex; }
+.lang__long::after, .lang__short::after {
+  content: attr(data-text); font-weight: 700;
+  height: 0; overflow: hidden; visibility: hidden; user-select: none; pointer-events: none;
+}
+
 .header__mark { display: block; width: 51px; transition: opacity .3s; }
 .header__mark img { height: auto; }
 .header__mark.is-hidden { opacity: 0; visibility: hidden; }

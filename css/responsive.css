@@ -11,7 +11,7 @@
    botones de proyecto más pequeños e íconos de redes de 22 px. */
 @media (max-width: 1000px) {
   .lang__long { display: none; }
-  .lang__short { display: inline; }
+  .lang__short { display: inline-flex; }
   .lang button { padding: 0 12px; }
   .header { padding: 0 33px 0 18px; }
 

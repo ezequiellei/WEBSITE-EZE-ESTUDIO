@@ -8,7 +8,7 @@ export function renderHeader(root, site) {
       <div class="lang" role="group" aria-label="Language">
         ${site.languages.map((l, i) => `
           <button data-lang="${LANGS[i]}" aria-pressed="${LANGS[i] === getLang()}">
-            <span class="lang__long">${l.long}</span><span class="lang__short">${l.short}</span>
+            <span class="lang__long" data-text="${l.long}">${l.long}</span><span class="lang__short" data-text="${l.short}">${l.short}</span>
           </button>`).join("")}
       </div>
       <a class="header__mark" href="${href("")}" aria-label="EZE ESTUDIO — home">
