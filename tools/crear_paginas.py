@@ -23,7 +23,8 @@ def page(root, title, script, body_attr=""):
   <meta name="description" content="EZE ESTUDIO understands architecture as an ongoing exchange with its context: place, memory and material. Bogotá, CO.">
   <meta property="og:title" content="EZE ESTUDIO">
   <meta property="og:type" content="website">
-  <link rel="icon" href="https://static.wixstatic.com/media/fe9095_ba149efbbac740ac82e559b04f6768d2~mv2.png">
+  <link rel="icon" href="{root}assets/img/recortes/fe9095_ba149efbbac740ac82e559b04f6768d2.png">
+  <link rel="apple-touch-icon" href="{root}assets/img/recortes/fe9095_ba149efbbac740ac82e559b04f6768d2.png">
 {css}
 </head>
 <body{body_attr}>

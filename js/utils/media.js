@@ -2,18 +2,19 @@
    Rutas de imágenes y links
    ========================================================== */
 
-const WIX = "https://static.wixstatic.com/media/";
-
 /**
- * Devuelve la URL de una imagen.
- * - "fe9095_xxx~mv2.jpg" → imagen en Wix, redimensionada a máx. 2000 px
- * - "assets/img/foto.jpg" → imagen local (se respeta tal cual)
- * crop (opcional) → recorte de Wix, p. ej. "x_372,y_371,w_917,h_909"
+ * Devuelve la ruta de una imagen. Todas las fotos están guardadas en el sitio
+ * (assets/img/), ya no dependen de Wix:
+ * - "fe9095_xxx~mv2.jpg" → assets/img/fe9095_xxx.webp (2000 px, formato WebP liviano)
+ *   o assets/img/m/fe9095_xxx.webp (1000 px) si se pide 1200 px o menos
+ * - crop (opcional) → versión recortada en assets/img/recortes/
+ * - "assets/img/foto.jpg" → se respeta tal cual
  */
 export function img(id, max = 2000, crop = "") {
   if (!id.includes("~mv2")) return root() + id;
-  const c = crop ? `crop/${crop}/` : "";
-  return `${WIX}${id}/v1/${c}fit/w_${max},h_${max},q_90/${id}`;
+  const name = id.replace("~mv2", "").replace(/\.\w+$/, ".webp");
+  const folder = crop ? "recortes/" : max <= 1200 ? "m/" : "";
+  return `${root()}assets/img/${folder}${name}`;
 }
 
 /** Carpeta raíz del sitio relativa a la página actual ("" o "../"). */
