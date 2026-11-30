@@ -1,0 +1,21 @@
+name: Descargar imagenes de Wix
+on:
+  push:
+    branches: [descargar-imagenes]
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/descargar.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan imagenes-wix
+          git rm -rq --cached . || true
+          git add -f out
+          git commit -qm "Imágenes descargadas de Wix"
+          git push -f origin imagenes-wix
