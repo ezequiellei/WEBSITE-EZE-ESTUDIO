@@ -25,6 +25,11 @@ export function renderHeader(root, site) {
       </nav>
     </div>`;
 
+  // Header translúcido al bajar
+  const onScroll = () => root.classList.toggle("is-scrolled", scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
   // Menú
   const menu = root.querySelector(".menu");
   const btn = root.querySelector(".burger");

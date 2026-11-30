@@ -15,6 +15,9 @@
 /* Las medidas en vw incluyen la barra de scroll de Windows (~17 px):
    sin esto la página quedaba un poco más ancha que la ventana y se movía de lado. */
 html, body { overflow-x: clip; }
+/* Al abrir el menú se bloquea el scroll; esto evita que la barra de scroll desaparezca
+   y que todo el header (y las tres rayas) salte unos píxeles a la derecha. */
+html { scrollbar-gutter: stable; }
 body {
   min-height: 100vh;
   display: flex; flex-direction: column;   /* footer siempre abajo */
@@ -47,7 +50,8 @@ main { flex: 1; }
   content: ""; position: absolute; left: -6px; top: -6px;
   width: 12px; height: 12px; border-radius: 50%;
   background: var(--black);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .1s ease-in-out;
 }
 .cursor.is-visible { opacity: 1; }
 .cursor.is-grow::before { transform: scale(1.8); }     /* sobre algo que lleva a otro proyecto */
+.cursor.is-blue::before { background: var(--blue); }  /* donde el texto se pone azul */

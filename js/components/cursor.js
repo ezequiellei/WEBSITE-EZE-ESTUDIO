@@ -1,9 +1,12 @@
 /* Cursor personalizado: bola negra de 12 px que sigue al mouse con un leve retraso.
+   Se pone azul donde el texto se pone azul (LET'S TALK!, menú, botones de proyecto, links).
    Solo crece un poco sobre lo que lleva a otro proyecto:
    tarjetas de Work y Shop, fotos de proyectos del home y botones EXPLORE / SEE / DISCOVER.
    Solo en computadores con mouse; en celular y iPad no aparece. */
 
 const TO_PROJECT = ".card, .project__img, .cta";
+/* Donde el texto se pone azul al pasar el mouse, la bola también */
+const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue";
 
 export function initCursor() {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -23,6 +26,7 @@ export function initCursor() {
     if (!visible) { cx = x; cy = y; visible = true; dot.classList.add("is-visible"); }
     const el = e.target instanceof Element ? e.target : null;
     dot.classList.toggle("is-grow", !!el?.closest(TO_PROJECT));
+    dot.classList.toggle("is-blue", !!el?.closest(BLUE));
   });
   document.addEventListener("mouseleave", () => { visible = false; dot.classList.remove("is-visible"); });
 
