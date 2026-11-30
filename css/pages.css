@@ -15,6 +15,11 @@
 .pgrid { width: var(--page); margin: clamp(20px, 3vw, 40px) auto 0; display: flex; flex-direction: column; gap: var(--pgap); }
 .prow { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pgap); align-items: start; }
 
+/* Primera fila: la imagen principal nunca es más alta que la pantalla,
+   así los datos y la imagen se ven completos al entrar al proyecto */
+.prow--first .pimg__frame { max-height: calc(100svh - 80px - clamp(20px, 3vw, 40px) - 24px); max-width: 100%; }
+.prow--first .pimg__frame:has(img) { width: auto; }
+
 .pimg { margin: 0; }
 .pimg__frame { overflow: hidden; }
 .pimg__frame img { width: 100%; height: 100%; object-fit: cover; }

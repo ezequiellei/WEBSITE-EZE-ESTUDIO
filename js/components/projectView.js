@@ -56,8 +56,9 @@ const mobileItems = {
 const mobileKind = (it) => it.end ? "end" : kind(it);
 
 export function renderProject(p, mobile) {
-  const rows = p.rows.map(row => `
-    <div class="prow reveal">
+  // La primera fila (datos del proyecto + imagen principal) se ve completa y sin espera al entrar
+  const rows = p.rows.map((row, i) => `
+    <div class="prow ${i === 0 ? "prow--first" : "reveal"}">
       ${row.map(it => items[kind(it)](it, p)).join("")}
     </div>`).join("");
 
