@@ -1,0 +1,114 @@
+{
+ "p390-home": {
+  "vw": 390,
+  "sw": 390,
+  "h": 2407,
+  "overflow": [],
+  "small": []
+ },
+ "p390-work": {
+  "vw": 390,
+  "sw": 390,
+  "h": 1018,
+  "overflow": [],
+  "small": []
+ },
+ "p390-contact": {
+  "vw": 390,
+  "sw": 390,
+  "h": 844,
+  "overflow": [],
+  "small": []
+ },
+ "p390-helsinkimuseum": {
+  "vw": 390,
+  "sw": 390,
+  "h": 3690,
+  "overflow": [],
+  "small": []
+ },
+ "t768-home": {
+  "vw": 768,
+  "sw": 768,
+  "h": 2451,
+  "overflow": [],
+  "small": []
+ },
+ "t768-work": {
+  "vw": 768,
+  "sw": 768,
+  "h": 1024,
+  "overflow": [],
+  "small": []
+ },
+ "t768-contact": {
+  "vw": 768,
+  "sw": 768,
+  "h": 1024,
+  "overflow": [],
+  "small": []
+ },
+ "t768-helsinkimuseum": {
+  "vw": 768,
+  "sw": 768,
+  "h": 5157,
+  "overflow": [],
+  "small": []
+ },
+ "p844l-home": {
+  "vw": 844,
+  "sw": 844,
+  "h": 2564,
+  "overflow": [],
+  "small": []
+ },
+ "p844l-work": {
+  "vw": 844,
+  "sw": 844,
+  "h": 1046,
+  "overflow": [],
+  "small": []
+ },
+ "p844l-contact": {
+  "vw": 844,
+  "sw": 844,
+  "h": 626,
+  "overflow": [],
+  "small": []
+ },
+ "p844l-helsinkimuseum": {
+  "vw": 844,
+  "sw": 844,
+  "h": 5593,
+  "overflow": [],
+  "small": []
+ },
+ "d2560-home": {
+  "vw": 2560,
+  "sw": 2545,
+  "h": 7188,
+  "overflow": [],
+  "small": []
+ },
+ "d2560-work": {
+  "vw": 2560,
+  "sw": 2545,
+  "h": 2159,
+  "overflow": [],
+  "small": []
+ },
+ "d2560-contact": {
+  "vw": 2560,
+  "sw": 2545,
+  "h": 1440,
+  "overflow": [],
+  "small": []
+ },
+ "d2560-helsinkimuseum": {
+  "vw": 2560,
+  "sw": 2545,
+  "h": 9785,
+  "overflow": [],
+  "small": []
+ }
+}
