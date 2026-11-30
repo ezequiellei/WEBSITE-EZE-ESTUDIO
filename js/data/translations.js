@@ -8,7 +8,7 @@
 export const translations = {
   "es": {
     "WORK": "PROYECTOS",
-    "ABOUT": "NOSOTROS",
+    "ABOUT": "ACERCA DE",
     "CONTACT": "CONTACTO",
     "SHOP": "TIENDA",
     "© EZE ESTUDIO 2026. BOGOTA, CO. ALL RIGHTS RESERVED.": "© EZE ESTUDIO 2026. BOGOTÁ, CO. TODOS LOS DERECHOS RESERVADOS.",
@@ -78,7 +78,7 @@ export const translations = {
     "Not found": "No encontrado",
     "Home": "Inicio",
     "Work": "Proyectos",
-    "About": "Nosotros",
+    "About": "Acerca de",
     "Contact": "Contacto",
     "Shop": "Tienda",
     "{bio} is an architect with studies in cultural heritage, graduating with honors from Universidad de los Andes in Bogotá. He completed his professional internship in Mexico and later pursued studies at Lund University (LTH), before moving to Denmark, where he worked on architectural projects in Northern and Eastern Europe.": "{bio} es arquitecto con estudios en patrimonio cultural, graduado con honores de la Universidad de los Andes en Bogotá. Hizo su práctica profesional en México y luego estudió en la Universidad de Lund (LTH), antes de mudarse a Dinamarca, donde trabajó en proyectos de arquitectura en el norte y el este de Europa.",
