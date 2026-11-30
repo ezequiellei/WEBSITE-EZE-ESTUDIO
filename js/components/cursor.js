@@ -3,7 +3,7 @@
    Solo crece un poco sobre lo que lleva a otro proyecto:
    tarjetas de Work y Shop, fotos de proyectos del home y botones EXPLORE / SEE / DISCOVER.
    En el home, después del logo animado y mientras el mouse esté en la parte de arriba,
-   la bola se vuelve una flecha hacia abajo; con un clic la página baja hasta la galería.
+   la bola se vuelve una flecha hacia abajo (forma de "v", sin palito); con un clic la página baja hasta la galería.
    Solo en computadores con mouse; en celular y iPad no aparece. */
 
 const TO_PROJECT = ".card, .project__img, .cta";
@@ -35,7 +35,7 @@ export function initCursor() {
   const dot = document.createElement("div");
   dot.className = "cursor";
   dot.setAttribute("aria-hidden", "true");
-  dot.innerHTML = `<svg viewBox="0 0 24 26"><path d="M12 3v19M4 14l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  dot.innerHTML = `<svg viewBox="0 0 24 26"><path d="M3 9l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.body.appendChild(dot);
   document.documentElement.classList.add("has-cursor");
 
