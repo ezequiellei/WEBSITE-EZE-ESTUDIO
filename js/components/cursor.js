@@ -3,21 +3,21 @@
    Solo crece un poco sobre lo que lleva a otro proyecto:
    tarjetas de Work y Shop, fotos de proyectos del home y botones EXPLORE / SEE / DISCOVER.
    En el home, después del logo animado y mientras el mouse esté en la parte de arriba,
-   la bola se vuelve una flecha hacia abajo (forma de "v", sin palito); con un clic la página baja hasta la galería.
+   la bola se vuelve una flecha delgada hacia abajo; con un clic la página baja hasta la galería.
    Solo en computadores con mouse; en celular y iPad no aparece. */
 
 const TO_PROJECT = ".card, .project__img, .cta";
 /* Donde el texto se pone azul al pasar el mouse, la bola también */
-const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue";
+const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue, .social a";
 
 /* Desplazamiento lento y suave hasta "to" en "ms" milisegundos */
-function slowScroll(to, ms) {
+export function slowScroll(to, ms, done) {
   const from = scrollY, start = performance.now();
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;  // suave al inicio y al final
   (function step(now) {
     const t = Math.min((now - start) / ms, 1);
     scrollTo(0, from + (to - from) * ease(t));
-    if (t < 1) requestAnimationFrame(step);
+    if (t < 1) requestAnimationFrame(step); else done?.();
   })(start);
 }
 
@@ -35,7 +35,7 @@ export function initCursor() {
   const dot = document.createElement("div");
   dot.className = "cursor";
   dot.setAttribute("aria-hidden", "true");
-  dot.innerHTML = `<svg viewBox="0 0 24 26"><path d="M3 9l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  dot.innerHTML = `<svg viewBox="0 0 24 40"><path d="M12 2v34M2 26l10 10 10-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.body.appendChild(dot);
   document.documentElement.classList.add("has-cursor");
 
@@ -51,6 +51,20 @@ export function initCursor() {
     dot.classList.toggle("is-blue", !!el?.closest(BLUE));
     dot.classList.toggle("is-arrow", inIntroZone(e, el));
   });
+  // Rueda del mouse: si estás arriba del todo en el home, el primer giro hacia abajo
+  // hace la misma bajada lenta hasta la galería
+  let busy = false;
+  addEventListener("wheel", (e) => {
+    const gallery = document.querySelector(".gallery");
+    if (!gallery || !document.body.classList.contains("intro-done")) return;
+    if (busy) { e.preventDefault(); return; }                    // ignora la rueda mientras baja
+    if (e.deltaY <= 0 || scrollY > 10) return;
+    if (document.querySelector(".menu.open")) return;
+    e.preventDefault();
+    busy = true;
+    slowScroll(gallery.getBoundingClientRect().top + scrollY - 120, 1600, () => busy = false);
+  }, { passive: false });
+
   // Clic en la zona de arriba: baja hasta la galería
   addEventListener("click", (e) => {
     const el = e.target instanceof Element ? e.target : null;

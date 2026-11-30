@@ -12,4 +12,11 @@
 .social { display: flex; gap: 18px; }
 .social a { display: block; width: 39px; height: 39px; }
 .social img { width: 100%; height: 100%; object-fit: contain; }
-.social a:hover { opacity: .6; }
+/* Azul al pasar el mouse: una capa azul en modo "aclarar" pinta de azul solo
+   las partes negras del ícono y deja el blanco igual */
+.social a { position: relative; }
+.social a::after {
+  content: ""; position: absolute; inset: 0; background: var(--blue);
+  mix-blend-mode: lighten; opacity: 0; transition: opacity .1s ease-in-out; pointer-events: none;
+}
+.social a:hover::after { opacity: 1; }
