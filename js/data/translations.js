@@ -5,7 +5,7 @@
    Un texto que no esté aquí se muestra en inglés.
    ========================================================== */
 
-export const translations = {
+export const translations ={
   "es": {
     "WORK": "PROYECTOS",
     "ABOUT": "NOSOTROS",
@@ -75,13 +75,14 @@ export const translations = {
     "Product description.": "Descripción del producto.",
     "Coming soon": "Próximamente",
     "WIP": "EN PROCESO",
-    "OPEN PDF": "ABRIR PDF",
     "Not found": "No encontrado",
     "Home": "Inicio",
     "Work": "Proyectos",
     "About": "Nosotros",
     "Contact": "Contacto",
-    "Shop": "Tienda"
+    "Shop": "Tienda",
+    "{bio} is an architect with studies in cultural heritage, graduating with honors from Universidad de los Andes in Bogotá. He completed his professional internship in Mexico and later pursued studies at Lund University (LTH), before moving to Denmark, where he worked on architectural projects in Northern and Eastern Europe.": "{bio} es arquitecto con estudios en patrimonio cultural, graduado con honores de la Universidad de los Andes en Bogotá. Hizo su práctica profesional en México y luego estudió en la Universidad de Lund (LTH), antes de mudarse a Dinamarca, donde trabajó en proyectos de arquitectura en el norte y el este de Europa.",
+    "In 2023, he returned to Colombia to complete his studies and develop architectural projects in collaboration with various firms. He currently contributes to academic publications and designs furniture and unique pieces. At the same time, he works as a photographer and travels with the aim of learning from local communities and their building traditions.": "En 2023 regresó a Colombia para terminar sus estudios y desarrollar proyectos de arquitectura en colaboración con distintas oficinas. Actualmente contribuye a publicaciones académicas y diseña mobiliario y piezas únicas. Al mismo tiempo, trabaja como fotógrafo y viaja con el propósito de aprender de las comunidades locales y sus tradiciones constructivas."
   },
   "fr": {
     "WORK": "TRAVAUX",
@@ -152,13 +153,14 @@ export const translations = {
     "Product description.": "Description du produit.",
     "Coming soon": "Bientôt",
     "WIP": "EN COURS",
-    "OPEN PDF": "OUVRIR LE PDF",
     "Not found": "Introuvable",
     "Home": "Accueil",
     "Work": "Travaux",
     "About": "À propos",
     "Contact": "Contact",
-    "Shop": "Boutique"
+    "Shop": "Boutique",
+    "{bio} is an architect with studies in cultural heritage, graduating with honors from Universidad de los Andes in Bogotá. He completed his professional internship in Mexico and later pursued studies at Lund University (LTH), before moving to Denmark, where he worked on architectural projects in Northern and Eastern Europe.": "{bio} est architecte, formé au patrimoine culturel et diplômé avec mention de l’Universidad de los Andes à Bogota. Il a effectué son stage professionnel au Mexique, puis a poursuivi ses études à l’Université de Lund (LTH), avant de s’installer au Danemark, où il a travaillé sur des projets d’architecture en Europe du Nord et de l’Est.",
+    "In 2023, he returned to Colombia to complete his studies and develop architectural projects in collaboration with various firms. He currently contributes to academic publications and designs furniture and unique pieces. At the same time, he works as a photographer and travels with the aim of learning from local communities and their building traditions.": "En 2023, il est revenu en Colombie pour terminer ses études et développer des projets d’architecture en collaboration avec différentes agences. Il contribue aujourd’hui à des publications académiques et conçoit du mobilier et des pièces uniques. Parallèlement, il travaille comme photographe et voyage afin d’apprendre des communautés locales et de leurs traditions constructives."
   },
   "pt": {
     "WORK": "PROJETOS",
@@ -229,12 +231,13 @@ export const translations = {
     "Product description.": "Descrição do produto.",
     "Coming soon": "Em breve",
     "WIP": "EM ANDAMENTO",
-    "OPEN PDF": "ABRIR PDF",
     "Not found": "Não encontrado",
     "Home": "Início",
     "Work": "Projetos",
     "About": "Sobre",
     "Contact": "Contato",
-    "Shop": "Loja"
+    "Shop": "Loja",
+    "{bio} is an architect with studies in cultural heritage, graduating with honors from Universidad de los Andes in Bogotá. He completed his professional internship in Mexico and later pursued studies at Lund University (LTH), before moving to Denmark, where he worked on architectural projects in Northern and Eastern Europe.": "{bio} é arquiteto com estudos em patrimônio cultural, formado com honras pela Universidad de los Andes, em Bogotá. Fez seu estágio profissional no México e depois estudou na Universidade de Lund (LTH), antes de se mudar para a Dinamarca, onde trabalhou em projetos de arquitetura no norte e no leste da Europa.",
+    "In 2023, he returned to Colombia to complete his studies and develop architectural projects in collaboration with various firms. He currently contributes to academic publications and designs furniture and unique pieces. At the same time, he works as a photographer and travels with the aim of learning from local communities and their building traditions.": "Em 2023, voltou à Colômbia para concluir seus estudos e desenvolver projetos de arquitetura em colaboração com diversos escritórios. Atualmente contribui com publicações acadêmicas e projeta mobiliário e peças únicas. Ao mesmo tempo, trabalha como fotógrafo e viaja com o objetivo de aprender com as comunidades locais e suas tradições construtivas."
   }
 };

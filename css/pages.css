@@ -78,17 +78,30 @@
 .about__text p + p { margin-top: 1.4em; }
 .about__name { font-weight: 400; }   /* el nombre va en Helvetica Roman (más gruesa que Light) */
 
-/* Hoja de vida en ventana */
-.cv {
-  position: fixed; inset: 0; z-index: 120; background: var(--white);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s;
+/* Ventana con la biografía (como en el original):
+   fondo oscurecido, recuadro blanco de ~51 % del ancho, texto Helvetica Light 15 px
+   con interlineado 1.6, X delgada arriba a la derecha. */
+.bio {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .6);
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s;
 }
-.cv.open { opacity: 1; visibility: visible; transition-delay: 0s; }
-.cv__frame { width: min(900px, 90vw); height: 82vh; border: 0; }
-.cv__close { position: absolute; top: 14px; right: 53px; width: 50px; height: 50px; padding: 2px; background: none; border: 0; cursor: pointer; }
-.cv__close svg { width: 100%; height: 100%; }
-.cv__open { font-size: 12px; }
+.bio.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.bio__box {
+  position: relative; width: min(50.7vw, 780px); min-width: 320px;
+  padding: 68px 0 72px; background: var(--white);
+  transform: translateY(12px); transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.bio.open .bio__box { transform: none; }
+.bio__text { width: 72.6%; margin: 0 auto; font-size: 15px; font-weight: 300; line-height: 1.6; }
+.bio__text p + p { margin-top: 1.6em; }
+.bio__text strong { font-weight: 600; }        /* el nombre más marcado que el resto, como el original */
+.bio__close {
+  position: absolute; top: 30px; right: 40px; width: 28px; height: 28px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+}
+.bio__close svg { width: 100%; height: 100%; }
 
 /* ---------- Contact (original a 1440 px) ----------
    Helvetica Bold 40.8 px (2.83vw), interlineado 1.2, desde x = 37 y y = 146.
@@ -122,6 +135,8 @@
   .contact__lines { font-size: 26px; }
   .contact__note { margin-top: 60px; font-size: 13px; }
 
-  .cv__close { right: 9px; }
+  .bio__box { width: 90vw; min-width: 0; padding: 56px 0 48px; }
+  .bio__text { width: 84%; font-size: 14px; }
+  .bio__close { top: 18px; right: 18px; width: 24px; height: 24px; }
 }
 .work__filters--empty { height: 0; }
