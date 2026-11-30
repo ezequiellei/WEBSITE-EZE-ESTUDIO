@@ -79,7 +79,7 @@
   margin: 51px 0 0 2.85vw;
 }
 .about__img { aspect-ratio: 642 / 830; }
-.about__text { font-size: 1.43vw; font-weight: 300; line-height: 1.4; }
+.about__text { font-size: max(1.43vw, 13px); font-weight: 300; line-height: 1.4; }
 .about__text p + p { margin-top: 1.4em; }
 .about__name { font-weight: 400; }   /* el nombre va en Helvetica Roman (más gruesa que Light) */
 
@@ -112,8 +112,9 @@
    Helvetica Bold 40.8 px (2.83vw), interlineado 1.2, desde x = 37 y y = 146.
    Nota: Helvetica Light 15.8 px (1.1vw), interlineado 1.2, en y = 474. */
 .contact { margin: 66px 0 0 37px; }
-.contact__lines { font-weight: 700; font-size: 2.83vw; line-height: 1.2; }
-.contact__note { margin-top: calc(474px - 146px - 4 * 2.83vw * 1.2); font-size: 1.1vw; font-weight: 300; line-height: 1.2; }
+.contact { --cl: max(2.83vw, 24px); }
+.contact__lines { font-weight: 700; font-size: var(--cl); line-height: 1.2; }
+.contact__note { margin-top: max(calc(474px - 146px - 4 * var(--cl) * 1.2), 48px); font-size: max(1.1vw, 14px); font-weight: 300; line-height: 1.2; }
 
 /* Producto: botón de compra bajo la ficha */
 .pinfo__buy { margin-top: 1.5em; font-weight: 700; }
@@ -122,20 +123,38 @@
 .pmobile, .about__text--mobile { display: none; }
 
 /* ---------- Celular (hasta 750 px; medidas del original a 390 px) ---------- */
-@media (max-width: 750px) {
+/* ---------- Proyectos en celular y iPad vertical (hasta 900 px) ----------
+   Se usa la composición de celular del original (js/data/projects-mobile.js),
+   que está en proporciones de la pantalla y se ve bien de 320 a 900 px. */
+@media (max-width: 900px) {
   :root { --small: 14px; --page: 88vw; --pgap: 32px; }
-
-  /* Proyectos: se usa la composición de celular del original (js/data/projects-mobile.js) */
   .pgrid.has-mobile { display: none; }
   .pmobile { display: block; }
   .pmobile .pimg__frame, .pmobile .pslider { overflow: hidden; }
   .pmobile .pslider > div { position: relative; }
   .pmobile .ptext p + p { margin-top: 0; }
-  .pinfo, .ptext { font-size: 14px; font-weight: 400; line-height: 1.4; }
+  .pinfo, .ptext { font-size: clamp(14px, 1.9vw, 16px); font-weight: 400; line-height: 1.4; }
   /* Productos (sin composición propia): una columna */
   .prow { grid-template-columns: 1fr; row-gap: 32px; }
   .prow > * { grid-column: 1 / -1 !important; align-self: start !important; }
   .prow .pimg__frame { width: 100% !important; }
+  .prow--first .pimg__frame { max-height: none; }
+  .prow--first .pimg__frame:has(img) { width: 100%; }
+}
+
+/* ---------- iPad (751–1000 px): Work y Shop en 3 columnas ---------- */
+@media (max-width: 1000px) and (min-width: 751px) {
+  .work__grid { grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+  .card__title { font-size: 13px; }
+}
+
+/* ---------- Pantallas táctiles (sin mouse): fotos a color y títulos visibles ---------- */
+@media (hover: none) {
+  .card__img img { filter: none; opacity: 1; }
+  .card__title { opacity: 1; }
+}
+
+@media (max-width: 750px) {
 
   /* Work (original: filtros 12 px a la derecha; 2 columnas de 173 y 161 px; títulos siempre visibles) */
   .work { width: auto; margin: 0 22px 0 5.6vw; }
@@ -162,7 +181,6 @@
   .bio__box { width: 90vw; min-width: 0; padding: 56px 0 48px; }
   .bio__text { width: 84%; font-size: 14px; }
   .bio__close { top: 18px; right: 18px; width: 24px; height: 24px; }
-}
 }
 .work__filters--empty { height: 0; }
 .card__img picture { display: block; width: 100%; height: 100%; }

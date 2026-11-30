@@ -14,7 +14,7 @@
 /* Video del logo animado (544 × 642, recortado del video de 1920 × 1080).
    Ancho calculado para que el logo + ESTUDIO midan lo mismo que en el original
    (290 px a 1440 px de pantalla). multiply funde el fondo blanco del video con la página. */
-.hero__video { display: block; width: 21.8vw; aspect-ratio: 544 / 642; height: auto; mix-blend-mode: multiply; }
+.hero__video { display: block; width: min(21.8vw, 40svh); aspect-ratio: 544 / 642; height: auto; mix-blend-mode: multiply; }
 .hero--video { padding-top: calc(8.33vw - 12px - .8vw); }
 .hero--video + .gallery { margin-top: 15.7vw; }
 
@@ -24,7 +24,7 @@
 /* ---------- Galería: 273 px de alto, 21 px entre fotos ---------- */
 .gallery {
   position: relative; overflow: hidden;
-  height: var(--gallery-h, 273px);
+  height: min(var(--gallery-h, 273px), 62svh);    /* en celular acostado no tapa toda la pantalla */
   margin-top: 18.4vw;
 }
 .gallery__track { display: flex; gap: 21px; height: 100%; will-change: transform; }

@@ -21,7 +21,7 @@
   .social a { width: 22px; height: 22px; }
   .footer { padding: 0 33px 0 24px; }
 
-  .menu__nav a { font-size: 9vw; }
+  .menu__nav a { font-size: min(9vw, 12svh); }
 }
 
 /* ---------------- Celular (hasta 750 px) ---------------- */
@@ -63,13 +63,51 @@
   .talk__type { padding: 0 6.9vw; }
   .talk__line { margin-top: 2vw; }
 
-  .menu__nav a { font-size: 12vw; }
+  .menu__nav a { font-size: min(12vw, 12svh); }
 
   /* ---------- Footer (original: texto 10 px en dos líneas a la izquierda, íconos 32 px a la derecha) ---------- */
   .footer { height: auto; margin-top: 40px; padding: 0 17px 18px 23px; font-size: 10px; gap: 12px; align-items: center; }
   .footer p { max-width: 238px; line-height: 1.2; }
   .social { gap: 6px; }
   .social a { width: 32px; height: 32px; }
+}
+
+/* ---------------- Pantallas grandes (desde 1600 px) ----------------
+   El diseño está medido a 1440 px. Por encima, lo que tenía medida fija
+   (header, títulos, botones, galería, footer, filtros) crece en la misma proporción
+   que las fotos, para que la página se vea igual que a 1440 px, solo más grande.
+   (valor en px ÷ 1440 × 100 = valor en vw) */
+@media (min-width: 1600px) {
+  .header { height: 5.56vw; padding: 0 3.4vw 0 1.94vw; }
+  .lang button { height: 3.33vw; padding: 0 .83vw; font-size: 1.11vw; }
+  .header__mark { width: 3.54vw; }
+  .burger { font-size: .0694vw; }
+
+  .gallery { --gallery-h: 18.96vw; }
+  .gallery__track { gap: 1.46vw; }
+  .gallery__next { right: 2.33vw; width: 2.36vw; height: 1.53vw; top: calc(50% - .76vw); }
+
+  .title { font-size: 2.083vw; line-height: 2.29vw; letter-spacing: -.042vw; -webkit-text-stroke: .042vw currentColor; }
+  .cta { height: 1.53vw; margin-top: .42vw; gap: .35vw; font-size: .9vw; }
+  .cta__icon { width: 1.53vw; height: 1.53vw; }
+
+  .footer { height: 6.25vw; padding: 0 3.2vw 0 2.57vw; font-size: 1.11vw; }
+  .social { gap: 1.25vw; }
+  .social a { width: 2.7vw; height: 2.7vw; }
+
+  .work__filters { margin-top: .97vw; }
+  .work__filters button { height: 2.64vw; font-size: 1.11vw; }
+  .work__grid { margin-top: 1.67vw; }
+  .h2, .work__empty { font-size: 2.08vw; }
+
+  .about { margin-top: 3.54vw; }
+  .contact { margin: 4.58vw 0 0 2.57vw; }
+  .contact__note { margin-top: calc(22.78vw - 4 * var(--cl) * 1.2); }
+  .bio__box { width: 50.7vw; padding: 4.7vw 0 5vw; }
+  .bio__text { font-size: 1.04vw; }
+  .bio__close { top: 2.08vw; right: 2.78vw; width: 1.94vw; height: 1.94vw; }
+  .pgrid { margin-top: 2.78vw; }
+  .prow--first .pimg__frame { max-height: calc(100svh - 5.56vw - 2.78vw - 24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
