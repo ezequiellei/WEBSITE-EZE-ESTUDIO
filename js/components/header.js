@@ -33,7 +33,7 @@ export function renderHeader(root, site) {
     menu.setAttribute("aria-hidden", !open);
     btn.setAttribute("aria-expanded", open);
     btn.setAttribute("aria-label", open ? "Close" : "Menu");
-    document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.style.overflow = open ? "hidden" : "";   // la página de atrás no se mueve
   };
   // El mismo botón abre y cierra: las tres rayas se transforman en X y viceversa
   btn.addEventListener("click", () => toggle(!menu.classList.contains("open")));

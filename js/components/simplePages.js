@@ -28,7 +28,7 @@ export function initAbout() {
     if (open && !frame.src) frame.src = link.href;
     modal.classList.toggle("open", open);
     modal.setAttribute("aria-hidden", !open);
-    document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.style.overflow = open ? "hidden" : "";   // la página de atrás no se mueve
   };
   link.addEventListener("click", (e) => { e.preventDefault(); toggle(true); });
   modal.querySelector(".cv__close").addEventListener("click", () => toggle(false));
