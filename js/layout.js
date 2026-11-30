@@ -3,6 +3,7 @@ import { site } from "./data/site.js";
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
 import { initReveal } from "./utils/reveal.js";
+import { initCursor } from "./components/cursor.js";
 import { getLang, localize, t } from "./utils/i18n.js";
 
 export function mount(html, { title } = {}) {
@@ -13,4 +14,5 @@ export function mount(html, { title } = {}) {
   renderHeader(document.getElementById("site-header"), s);
   renderFooter(document.getElementById("site-footer"), s);
   initReveal();
+  initCursor();
 }
