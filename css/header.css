@@ -6,6 +6,8 @@
    - Menú: ícono de 3 rayas de 60 × 60 px, a 49 px del borde derecho
    ========================================================== */
 #site-header { position: sticky; top: 0; z-index: 50; }
+/* Cada parte del header en su propia capa: en celular no parpadea al subir y bajar */
+.lang, .header__mark, .burger { transform: translateZ(0); backface-visibility: hidden; }
 .header {
   position: relative;
   height: 80px;

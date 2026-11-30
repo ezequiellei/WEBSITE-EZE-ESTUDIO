@@ -1,9 +1,7 @@
-/* Galería del home: movimiento continuo hacia la izquierda (50 px/s, como el original),
-   nunca se detiene y tiene flecha "siguiente" a la derecha. */
+/* Galería del home: movimiento continuo hacia la izquierda (50 px/s, como el original).
+   Se puede arrastrar con el mouse (clic sostenido) o deslizar con el dedo para adelantar
+   o devolver las fotos; al soltar sigue con un poco de impulso y vuelve a su movimiento. */
 import { img } from "../utils/media.js";
-import { nextArrow } from "./icons.js";
-
-const GAP = 21; // separación entre imágenes en el original
 
 export function renderGallery({ items }) {
   // Tres copias para que nunca se vea el final de la fila
@@ -13,10 +11,9 @@ export function renderGallery({ items }) {
       <div class="gallery__track">
         ${all.map((g, i) => `
           <div class="gallery__item" style="aspect-ratio:${g.w} / 273">
-            <img src="${img(g.src, 1000)}" alt="" ${i >= items.length ? 'aria-hidden="true"' : ""}>
+            <img src="${img(g.src, 1000)}" alt="" draggable="false" ${i >= items.length ? 'aria-hidden="true"' : ""}>
           </div>`).join("")}
       </div>
-      <button class="gallery__next" aria-label="Next Item">${nextArrow}</button>
     </section>`;
 }
 
@@ -24,34 +21,59 @@ export function initGallery({ items, speed }) {
   const el = document.querySelector(".gallery");
   if (!el) return;
   const track = el.querySelector(".gallery__track");
-  // largo de una vuelta = un tercio de la fila (la lista está repetida 3 veces)
-  let setWidth = (track.scrollWidth + GAP) / 3;
-  addEventListener("resize", () => setWidth = (track.scrollWidth + GAP) / 3);
+  // largo de una vuelta = distancia entre la primera foto y su primera repetición
+  const measure = () => track.children[items.length].offsetLeft - track.children[0].offsetLeft;
+  let setWidth = measure();
+  addEventListener("resize", () => setWidth = measure());
 
   let x = -117;            // posición inicial igual al original
-  let target = null;       // destino cuando se usa la flecha
   let last = performance.now();
 
+  // Arrastrar (mouse) o deslizar (dedo)
+  let drag = null;         // { id, startX, startY, lastX, lastT, moved, horizontal }
+  let fling = 0;           // velocidad de impulso al soltar (px/s)
 
-  // Flecha: avanza hasta la siguiente imagen
-  el.querySelector(".gallery__next").addEventListener("click", () => {
-    const pos = -x;
-    for (const item of track.children) {
-      const edge = item.offsetLeft + item.offsetWidth + GAP;
-      if (edge > pos + 1) { target = -edge; break; }
-    }
+  el.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastT: performance.now(), moved: false, horizontal: e.pointerType === "mouse", v: 0 };
+    fling = 0;
+    if (e.pointerType === "mouse") { el.setPointerCapture(e.pointerId); el.classList.add("is-dragging"); }
   });
+  el.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.lastX, now = performance.now();
+    if (!drag.moved && Math.abs(e.clientX - drag.startX) > 4) {
+      drag.moved = true;
+      // con el dedo: solo si el gesto es más horizontal que vertical (si no, la página baja normal)
+      if (e.pointerType !== "mouse") drag.horizontal = Math.abs(e.clientX - drag.startX) > Math.abs(e.clientY - drag.startY);
+    }
+    if (drag.horizontal && drag.moved) {
+      x += dx;
+      drag.v = dx / Math.max(now - drag.lastT, 1) * 1000;
+    }
+    drag.lastX = e.clientX; drag.lastT = now;
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.horizontal && drag.moved) fling = Math.max(-3000, Math.min(3000, drag.v));
+    el.classList.remove("is-dragging");
+    drag = null;
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
 
   function frame(now) {
     const dt = Math.min(now - last, 100) / 1000;
     last = now;
-    if (target !== null) {
-      x += (target - x) * Math.min(1, dt * 8);
-      if (Math.abs(target - x) < 0.5) { x = target; target = null; }
-    } else {
-      x -= speed * dt;
+    if (!(drag && drag.horizontal && drag.moved)) {
+      x += fling * dt;                       // impulso al soltar, que se va frenando
+      fling *= Math.pow(0.04, dt);
+      if (Math.abs(fling) < 5) fling = 0;
+      x -= speed * dt;                       // movimiento continuo
     }
-    if (x <= -setWidth) { x += setWidth; if (target !== null) target += setWidth; }
+    // vuelta infinita en ambas direcciones
+    while (x <= -setWidth) x += setWidth;
+    while (x > 0) x -= setWidth;
     track.style.transform = `translate3d(${x}px,0,0)`;
     requestAnimationFrame(frame);
   }

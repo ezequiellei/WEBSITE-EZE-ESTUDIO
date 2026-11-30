@@ -8,7 +8,7 @@ export function renderTalk(t) {
   return `
     <section class="talk">
       <h2 class="talk__type" aria-label="${t.ribbon}">
-        <span class="talk__typed" aria-hidden="true"></span><span class="talk__caret" aria-hidden="true"></span>
+        <span class="talk__typed" aria-hidden="true"></span><span class="talk__caret" aria-hidden="true"></span><span class="talk__rest" aria-hidden="true">${t.ribbon}</span>
       </h2>
       <h2 class="talk__line"><a href="${href(t.href)}">${t.button}</a></h2>
     </section>`;
@@ -19,11 +19,13 @@ export function initTalk({ ribbon: text }, speed = 55) {
   const el = document.querySelector(".talk");
   if (!el) return;
   const out = el.querySelector(".talk__typed");
+  const rest = el.querySelector(".talk__rest");   // lo que falta por escribir: invisible pero ocupa su lugar
 
   const type = () => {
     let i = 0;
     const tick = () => {
       out.textContent = text.slice(0, ++i);
+      rest.textContent = text.slice(i);
       if (i < text.length) setTimeout(tick, speed);
       else el.classList.add("is-typed");               // terminó: aparece LET'S TALK!
     };

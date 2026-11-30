@@ -29,7 +29,7 @@
   /* ---------- Header (original: idiomas 12 px desde x 17, logo 45 × 41 centrado, menú 60 × 60) ---------- */
   .header { height: 60px; padding: 0 9px 0 13px; }
   .lang button { font-size: 12px; padding: 0 4px; height: 48px; }
-  .burger { width: 60px; height: 60px; }
+  .burger { font-size: .68px; }                 /* 3 rayas más pequeñas: 41 × 41 px, 32 px de ancho */
   .header__mark { width: 45px; }
 
   /* ---------- Home (original a 390 px) ----------
@@ -41,7 +41,6 @@
   .hero--video { padding-top: calc(48vw - 7px); }
   .gallery, .hero--video + .gallery { --gallery-h: 197px; margin-top: 70vw; }
   .gallery__track { gap: 20px; }
-  .gallery__next { right: 34px; width: 30px; height: 19px; top: calc(50% - 10px); }
 
   .home-projects { width: 85.6vw; margin-left: 7.2vw; }
   .project { margin-top: 53px; }
@@ -85,7 +84,6 @@
 
   .gallery { --gallery-h: 18.96vw; }
   .gallery__track { gap: 1.46vw; }
-  .gallery__next { right: 2.33vw; width: 2.36vw; height: 1.53vw; top: calc(50% - .76vw); }
 
   .title { font-size: 2.083vw; line-height: 2.29vw; letter-spacing: -.042vw; -webkit-text-stroke: .042vw currentColor; }
   .cta { height: 1.53vw; margin-top: .42vw; gap: .35vw; font-size: .9vw; }

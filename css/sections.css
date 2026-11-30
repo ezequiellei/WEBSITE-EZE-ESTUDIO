@@ -26,16 +26,13 @@
   position: relative; overflow: hidden;
   height: min(var(--gallery-h, 273px), 62svh);    /* en celular acostado no tapa toda la pantalla */
   margin-top: 18.4vw;
+  touch-action: pan-y;                 /* el dedo puede deslizar la galería sin bloquear el scroll de la página */
+  user-select: none; -webkit-user-select: none;
 }
+.gallery.is-dragging { cursor: grabbing; }
 .gallery__track { display: flex; gap: 21px; height: 100%; will-change: transform; }
 .gallery__item { flex: none; height: 100%; }
 .gallery__item img { height: 100%; }
-.gallery__next {
-  position: absolute; right: 33.5px; top: calc(50% - 11px);
-  width: 34px; height: 22px; padding: 0;
-  background: none; border: 0; cursor: pointer;
-}
-.gallery__next svg { width: 100%; height: 100%; fill: var(--black); }
 
 /* ---------- Proyectos ---------- */
 .home-projects { width: 75.4vw; margin-left: 11.8vw; }
@@ -84,8 +81,12 @@
 .talk__caret {
   display: inline-block; width: .06em; height: .9em; margin-left: .04em;
   background: var(--black); vertical-align: -.08em;
+  margin-right: -.1em;                       /* no ocupa espacio: las líneas no se mueven */
   animation: caret 1s steps(1) infinite;
 }
+/* El texto que falta está escrito pero transparente: la frase ocupa desde el inicio
+   su tamaño final y la página no se alarga mientras se escribe */
+.talk__rest { color: transparent; }
 .talk.is-typed .talk__caret { animation: caret 1s steps(1) 3, fade-out .4s 3s forwards; }
 @keyframes caret { 50% { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }

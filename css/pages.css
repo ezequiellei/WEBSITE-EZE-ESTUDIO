@@ -174,9 +174,9 @@
   .about__text--mobile { display: block; }
 
   /* Contact (original: 23.3 px en negrita desde y 77; nota de 16.3 px en y 413) */
-  .contact { margin: 17px 20px 0; min-height: 0; }
+  .contact { margin: 56px 20px 0; min-height: 0; }
   .contact__lines { font-size: 23.28px; line-height: 1.2; }
-  .contact__note { margin-top: 224px; font-size: 16.3px; line-height: 1.2; }
+  .contact__note { margin-top: 185px; font-size: 16.3px; line-height: 1.2; }
 
   .bio__box { width: 90vw; min-width: 0; padding: 56px 0 48px; }
   .bio__text { width: 84%; font-size: 14px; }

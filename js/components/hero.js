@@ -23,7 +23,10 @@ export function initHero() {
   const video = document.querySelector(".hero__video");
   if (!video) return done();
 
+  let fellBack = false;
   const fallback = () => {
+    if (fellBack || video.currentTime > 0.3) return;       // si ya arrancó, se deja seguir
+    fellBack = true;
     video.remove();
     document.querySelector(".hero").classList.remove("hero--video");
     document.querySelector(".hero__static").hidden = false;
@@ -35,7 +38,12 @@ export function initHero() {
   video.addEventListener("timeupdate", () => { if (video.currentTime >= 4.1) video.playbackRate = 0.9; });
   video.addEventListener("ended", done);                       // queda en el último cuadro
   video.querySelector("source").addEventListener("error", fallback);
-  video.play?.().catch(() => {});                              // por si el navegador no lo inicia solo
-  setTimeout(() => { if (video.readyState === 0) fallback(); }, 2500);  // no cargó
+  video.addEventListener("error", fallback);
+  // El celular puede bloquear la reproducción automática (p. ej. iPhone en ahorro de batería):
+  // en ese caso el video se queda en blanco, así que se muestra el logo con su animación CSS.
+  const p = video.play?.();
+  if (p) p.catch(fallback);
+  // Si en 1,8 s el video no ha avanzado (no cargó o no arrancó), también se usa el logo
+  setTimeout(() => { if (video.currentTime === 0) fallback(); }, 1800);
   setTimeout(done, 12000);                                     // seguro: nunca esconder el menú más de 12 s
 }

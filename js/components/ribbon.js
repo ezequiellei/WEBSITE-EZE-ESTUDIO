@@ -11,11 +11,13 @@ export function renderRibbon(text) {
 
 /* speed: píxeles por segundo */
 export function initRibbons(speed = 140) {
+  // En celular la pantalla es más angosta y la cinta se siente más rápida: allí va un poco más lenta
+  const phone = matchMedia("(max-width: 750px)");
   document.querySelectorAll(".ribbon__track").forEach(track => {
     let x = 0, last = performance.now();
     (function frame(now) {
       const loop = track.scrollWidth / 2;   // el texto está repetido: media cinta = una vuelta
-      x -= speed * Math.min(now - last, 100) / 1000;
+      x -= (phone.matches ? speed * 0.7 : speed) * Math.min(now - last, 100) / 1000;
       last = now;
       if (loop && x <= -loop) x += loop;
       track.style.transform = `translate3d(${x}px,0,0)`;
