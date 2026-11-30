@@ -1,14 +1,24 @@
 /* ==========================================================
-   BASE — tokens, reset
-   El original usa Helvetica (helvetica-w01, licenciada por Wix).
-   Aquí se usa la Helvetica del sistema; en Windows cae a Arial.
+   BASE — tipografía, tokens, reset
+   El original usa Helvetica (helvetica-w01, licenciada solo para Wix).
+   Aquí se usa TeX Gyre Heros, una versión libre de Helvetica (licencia GUST,
+   assets/fonts/GUST-FONT-LICENSE.txt). Va incluida en el sitio, así se ve
+   igual en todos los computadores y celulares (Windows no trae Helvetica).
    ========================================================== */
+@font-face {
+  font-family: "Heros"; font-weight: 100 500; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/heros-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Heros"; font-weight: 600 900; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/heros-bold.woff2") format("woff2");
+}
 :root {
   --black: #000;
   --white: #fff;
   --grey: #6e6e6e;
   --blue: #1a6aff;          /* azul de hover del original */
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Heros", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
