@@ -5,7 +5,6 @@
 
 export function typewriter(el, { msPerChar = 20, delay = 300, onDone } = {}) {
   if (!el) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return onDone?.();
 
   // Guarda el texto de cada pedazo y lo vacía
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
