@@ -1,0 +1,29 @@
+name: Revisar responsive
+on:
+  push:
+    branches: [revisar-responsive]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          cd site && python -m http.server 8000 > /dev/null 2>&1 &
+          sleep 2
+          python tools/shots.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan resp-resultados
+          git rm -rq --cached . || true
+          git add -f out
+          git commit -qm "Capturas responsive"
+          git push -f origin resp-resultados
