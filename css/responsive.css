@@ -15,8 +15,8 @@
   .lang button { padding: 0 12px; }
   .header { padding: 0 33px 0 18px; }
 
-  .cta { height: auto; gap: 3px; font-size: 10px; }
-  .cta__icon { width: 12px; height: 12px; }
+  .cta { height: auto; gap: 4px; font-size: 11px; }
+  .cta__icon { width: 15px; height: 15px; }
 
   .social a { width: 22px; height: 22px; }
   .footer { padding: 0 33px 0 24px; }

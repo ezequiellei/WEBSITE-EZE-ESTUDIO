@@ -6,17 +6,13 @@
    - Menú: ícono de 3 rayas de 60 × 60 px, a 49 px del borde derecho
    ========================================================== */
 #site-header { position: sticky; top: 0; z-index: 50; }
-/* Al bajar: fondo blanco semitransparente con desenfoque, para leer bien idiomas y menú.
-   Va en una capa aparte (::before) detrás del header: si el desenfoque se pone en el header
-   mismo, la X del menú queda atrapada debajo del menú blanco y desaparece.
-   La capa es más alta que el header y se desvanece hacia abajo: sin borde marcado. */
+/* Al bajar: fondo blanco sólido detrás del header, que se desvanece suave hacia abajo
+   (sin línea marcada). Va en una capa aparte (::before): así la X del menú siempre
+   queda por encima del menú abierto. */
 #site-header::before {
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0;
-  height: calc(100% + 40px);
-  background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-          mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  height: calc(100% + 28px);
+  background: linear-gradient(to bottom, #fff 0, #fff calc(100% - 28px), rgba(255, 255, 255, 0) 100%);
   opacity: 0; transition: opacity .4s ease; pointer-events: none;
 }
 #site-header.is-scrolled::before { opacity: 1; }
