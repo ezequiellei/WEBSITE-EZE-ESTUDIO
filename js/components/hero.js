@@ -31,6 +31,8 @@ export function initHero() {
   };
   video.playbackRate = 1.4;                                    // algo más rápido que el original
   video.addEventListener("loadedmetadata", () => video.playbackRate = 1.4);
+  // ESTUDIO aparece entre los 4,1 y 4,8 s del video: esa parte va más despacio
+  video.addEventListener("timeupdate", () => { if (video.currentTime >= 4.1) video.playbackRate = 0.9; });
   video.addEventListener("ended", done);                       // queda en el último cuadro
   video.querySelector("source").addEventListener("error", fallback);
   video.play?.().catch(() => {});                              // por si el navegador no lo inicia solo
