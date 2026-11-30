@@ -55,3 +55,15 @@ main { flex: 1; }
 .cursor.is-visible { opacity: 1; }
 .cursor.is-grow::before { transform: scale(1.8); }     /* sobre algo que lleva a otro proyecto */
 .cursor.is-blue::before { background: var(--blue); }  /* donde el texto se pone azul */
+
+/* Flecha hacia abajo (parte de arriba del home) */
+.cursor svg {
+  position: absolute; left: -12px; top: -20px; width: 24px; height: 40px; color: var(--black);
+  opacity: 0; transform: translateY(-8px) scale(.6);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.cursor.is-arrow { mix-blend-mode: difference; }      /* negra sobre blanco, blanca sobre el logo */
+.cursor.is-arrow svg { color: #fff; }
+.cursor.is-arrow::before { transform: scale(0); }
+.cursor.is-arrow svg { opacity: 1; transform: none; animation: arrow-bob 1.6s ease-in-out .4s infinite; }
+@keyframes arrow-bob { 50% { transform: translateY(5px); } }

@@ -2,11 +2,21 @@
    Se pone azul donde el texto se pone azul (LET'S TALK!, menú, botones de proyecto, links).
    Solo crece un poco sobre lo que lleva a otro proyecto:
    tarjetas de Work y Shop, fotos de proyectos del home y botones EXPLORE / SEE / DISCOVER.
+   En el home, después del logo animado y mientras el mouse esté en la parte de arriba,
+   la bola se vuelve una flecha hacia abajo; con un clic la página baja hasta la galería.
    Solo en computadores con mouse; en celular y iPad no aparece. */
 
 const TO_PROJECT = ".card, .project__img, .cta";
 /* Donde el texto se pone azul al pasar el mouse, la bola también */
 const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue";
+
+/* Zona de arriba del home: desde el inicio hasta la galería, sin contar el header */
+function inIntroZone(e, el) {
+  const gallery = document.querySelector(".gallery");
+  if (!gallery || !document.body.classList.contains("intro-done")) return false;
+  if (el?.closest("#site-header")) return false;
+  return e.clientY < gallery.getBoundingClientRect().top;
+}
 
 export function initCursor() {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -14,6 +24,7 @@ export function initCursor() {
   const dot = document.createElement("div");
   dot.className = "cursor";
   dot.setAttribute("aria-hidden", "true");
+  dot.innerHTML = `<svg viewBox="0 0 24 40"><path d="M12 2v34M2 26l10 10 10-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.body.appendChild(dot);
   document.documentElement.classList.add("has-cursor");
 
@@ -27,6 +38,14 @@ export function initCursor() {
     const el = e.target instanceof Element ? e.target : null;
     dot.classList.toggle("is-grow", !!el?.closest(TO_PROJECT));
     dot.classList.toggle("is-blue", !!el?.closest(BLUE));
+    dot.classList.toggle("is-arrow", inIntroZone(e, el));
+  });
+  // Clic en la zona de arriba: baja hasta la galería
+  addEventListener("click", (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+    if (!inIntroZone(e, el)) return;
+    const top = document.querySelector(".gallery").getBoundingClientRect().top + scrollY - 120;
+    scrollTo({ top, behavior: "smooth" });
   });
   document.addEventListener("mouseleave", () => { visible = false; dot.classList.remove("is-visible"); });
 
