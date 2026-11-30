@@ -29,7 +29,7 @@ export function t(text) {
 }
 
 /* Campos que nunca se traducen (rutas, ids, medidas, nombres de archivo) */
-const SKIP = new Set(["src", "img", "thumb", "href", "slug", "ratio", "category", "id", "shape",
+const SKIP = new Set(["src", "img", "thumb", "mobileThumb", "href", "slug", "ratio", "category", "id", "shape",
   "logo", "logoCrop", "wordmark", "portrait", "cv", "align", "valign", "slider",
   "instagram", "linkedin", "short", "long", "type", "speed", "price", "name"]);
 

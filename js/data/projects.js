@@ -129,6 +129,7 @@ export const projects = [
     title: "Museum of AD of Helsinki",
     category: "architecture",
     thumb: f("0ed55e41d56b4aee84f5e6e0ede436f4") + ".jpg",
+    mobileThumb: f("fa148fd733034b44ad07afb6c7900303") + ".png",   // en celular el original usa otra foto
     info: [
       "Museum of Architecture and Design",
       "Helsinki, Finland",

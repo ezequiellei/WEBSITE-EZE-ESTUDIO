@@ -11,6 +11,12 @@ export const about = {
     "Every project is developed with close attention to its surroundings and in collaboration with artisans, whose craft becomes integral to buildings made to last. The studio works across residential, cultural, commercial, workplace, and civic scales — treating each commission as an opportunity to create spaces that question and open a dialogue with the built environment.",
     "Alongside built work, EZE ESTUDIO engages in product design, academic research, and curatorial initiatives — extending the practice beyond construction and into a broader conversation about the discipline.",
   ],
+  /* En celular el original muestra otra versión del texto */
+  mobileParagraphs: [
+    "EZE ESTUDIO is an international architecture practice founded in Bogotá, Colombia by {name}. The studio approaches architecture as a dialogue with context — attentive to place, memory, and material.",
+    "Every project is developed with respect for its surroundings and a genuine appreciation and collaboration with the work of artisans, whose craft becomes part of buildings made to last. We work across residential, cultural, commercial, workplace, and civic scales, treating each commission as an opportunity to create spaces with meaning.",
+    "Alongside built work, EZE ESTUDIO engages in product design, academic research, and curatorial initiatives — extending the practice beyond construction and into a broader conversation about the discipline.",
+  ],
   /* Ventana que se abre al hacer clic en el nombre (texto del sitio original).
      {bio} se reemplaza por "Ezequiel Leibovich" en negrita. */
   bio: [

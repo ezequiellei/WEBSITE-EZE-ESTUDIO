@@ -113,30 +113,51 @@
 /* Producto: botón de compra bajo la ficha */
 .pinfo__buy { margin-top: 1.5em; font-weight: 700; }
 
-/* ---------- Celular (hasta 750 px; medidas del original a 390 px) ----------
-   Proyectos en una sola columna de 88 % del ancho, texto de 14 px,
-   la ficha del proyecto sigue alineada a la derecha. */
+/* Versiones de celular: ocultas en computador */
+.pmobile, .about__text--mobile { display: none; }
+
+/* ---------- Celular (hasta 750 px; medidas del original a 390 px) ---------- */
 @media (max-width: 750px) {
   :root { --small: 14px; --page: 88vw; --pgap: 32px; }
+
+  /* Proyectos: se usa la composición de celular del original (js/data/projects-mobile.js) */
+  .pgrid.has-mobile { display: none; }
+  .pmobile { display: block; }
+  .pmobile .pimg__frame, .pmobile .pslider { overflow: hidden; }
+  .pmobile .pslider > div { position: relative; }
+  .pmobile .ptext p + p { margin-top: 0; }
+  .pinfo, .ptext { font-size: 14px; font-weight: 400; line-height: 1.4; }
+  /* Productos (sin composición propia): una columna */
   .prow { grid-template-columns: 1fr; row-gap: 32px; }
   .prow > * { grid-column: 1 / -1 !important; align-self: start !important; }
-  .pimg__frame { width: 100% !important; }
+  .prow .pimg__frame { width: 100% !important; }
 
-  .work { width: 90vw; margin-left: 5vw; }
-  .work__grid { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .work__filters { flex-direction: row; justify-content: flex-end; gap: 14px; }
-  .work__filters button { font-size: 13px; }
-  .card__title { opacity: 1; font-size: 12px; }
+  /* Work (original: filtros 12 px a la derecha; 2 columnas de 173 y 161 px; títulos siempre visibles) */
+  .work { width: auto; margin: 0 22px 0 5.6vw; }
+  .work__filters { flex-direction: column; align-items: flex-end; margin-top: 8px; }
+  .work__filters button { height: 19.5px; font-size: 12px; }
+  .work__grid { grid-template-columns: 173fr 161fr; gap: 12px; margin-top: 23px; }
+  .card__img { aspect-ratio: auto; height: 60vw; }
+  .card__img img { filter: none; opacity: 1; }          /* en celular no hay mouse: fotos a color */
+  .card__title { opacity: 1; margin-top: 5px; font-size: 12.48px; line-height: 1; }
 
-  .about { grid-template-columns: 1fr; margin: 20px 5.6vw 0; row-gap: 24px; }
-  .about__text { font-size: 15px; }
+  /* About (original: texto arriba, 12.5 px, foto abajo de 337 × 437) */
+  .about { display: flex; flex-direction: column-reverse; margin: 24px 6.7vw 0; row-gap: 21px; }
+  .about__text { font-size: 12.48px; line-height: 1.4; }
+  .about__text p + p { margin-top: 1.4em; }
+  .about__img { aspect-ratio: 337 / 437; }
+  .about__text--desktop { display: none; }
+  .about__text--mobile { display: block; }
 
-  .contact { margin: 40px 23px 0; }
-  .contact__lines { font-size: 26px; }
-  .contact__note { margin-top: 60px; font-size: 13px; }
+  /* Contact (original: 23.3 px en negrita desde y 77; nota de 16.3 px en y 413) */
+  .contact { margin: 17px 20px 0; min-height: 0; }
+  .contact__lines { font-size: 23.28px; line-height: 1.2; }
+  .contact__note { margin-top: 224px; font-size: 16.3px; line-height: 1.2; }
 
   .bio__box { width: 90vw; min-width: 0; padding: 56px 0 48px; }
   .bio__text { width: 84%; font-size: 14px; }
   .bio__close { top: 18px; right: 18px; width: 24px; height: 24px; }
 }
+}
 .work__filters--empty { height: 0; }
+.card__img picture { display: block; width: 100%; height: 100%; }
