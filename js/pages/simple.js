@@ -9,8 +9,6 @@ const pages = {
   about: () => {
     mount(renderAbout(localize(about)), { title: "About" });
     initAbout();
-    const mobile = matchMedia("(max-width: 750px)").matches;
-    typewriter(document.querySelector(mobile ? ".about__text--mobile" : ".about__text--desktop"), { msPerChar: 7 });   // texto largo: más rápido (~7 s)
   },
   contact: () => {
     mount(renderContact(localize(contact)), { title: "Contact" });
