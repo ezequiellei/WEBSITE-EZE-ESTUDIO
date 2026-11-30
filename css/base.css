@@ -46,13 +46,8 @@ main { flex: 1; }
 .cursor::before {                       /* la bola en sí, centrada en el puntero */
   content: ""; position: absolute; left: -6px; top: -6px;
   width: 12px; height: 12px; border-radius: 50%;
-  background: var(--black); border: 1.5px solid transparent; box-sizing: border-box;
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .25s ease, border-color .25s ease;
+  background: var(--black);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .cursor.is-visible { opacity: 1; }
-.cursor.is-grow::before { transform: scale(2.4); }
-.cursor.is-blue::before { transform: scale(2.4); background: var(--blue); }
-.cursor.is-ring { mix-blend-mode: difference; }
-.cursor.is-ring::before { transform: scale(3.6); background: transparent; border-color: #fff; border-width: .6px; }
-.cursor.is-down::before { transform: scale(.7); }
-.cursor.is-grow.is-down::before, .cursor.is-blue.is-down::before { transform: scale(1.8); }
+.cursor.is-grow::before { transform: scale(1.8); }     /* sobre algo que lleva a otro proyecto */
