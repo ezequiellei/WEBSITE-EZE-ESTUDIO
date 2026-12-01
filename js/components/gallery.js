@@ -2,6 +2,7 @@
    Se puede arrastrar con el mouse (clic sostenido) o deslizar con el dedo para adelantar
    o devolver las fotos; al soltar sigue con un poco de impulso y vuelve a su movimiento. */
 import { img } from "../utils/media.js";
+import { draggable } from "../utils/drag.js";
 
 export function renderGallery({ items }) {
   // Tres copias para que nunca se vea el final de la fila
@@ -29,48 +30,14 @@ export function initGallery({ items, speed }) {
   let x = -117;            // posición inicial igual al original
   let last = performance.now();
 
-  // Arrastrar (mouse) o deslizar (dedo)
-  let drag = null;         // { id, startX, startY, lastX, lastT, moved, horizontal }
-  let fling = 0;           // velocidad de impulso al soltar (px/s)
-
-  el.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return;
-    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastT: performance.now(), moved: false, horizontal: e.pointerType === "mouse", v: 0 };
-    fling = 0;
-    if (e.pointerType === "mouse") { el.setPointerCapture(e.pointerId); el.classList.add("is-dragging"); }
-  });
-  el.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.lastX, now = performance.now();
-    if (!drag.moved && Math.abs(e.clientX - drag.startX) > 4) {
-      drag.moved = true;
-      // con el dedo: solo si el gesto es más horizontal que vertical (si no, la página baja normal)
-      if (e.pointerType !== "mouse") drag.horizontal = Math.abs(e.clientX - drag.startX) > Math.abs(e.clientY - drag.startY);
-    }
-    if (drag.horizontal && drag.moved) {
-      x += dx;
-      drag.v = dx / Math.max(now - drag.lastT, 1) * 1000;
-    }
-    drag.lastX = e.clientX; drag.lastT = now;
-  });
-  const end = (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (drag.horizontal && drag.moved) fling = Math.max(-3000, Math.min(3000, drag.v));
-    el.classList.remove("is-dragging");
-    drag = null;
-  };
-  el.addEventListener("pointerup", end);
-  el.addEventListener("pointercancel", end);
+  const drag = draggable(el);   // arrastrar con el mouse o deslizar con el dedo
 
   function frame(now) {
     const dt = Math.min(now - last, 100) / 1000;
     last = now;
-    if (!(drag && drag.horizontal && drag.moved)) {
-      x += fling * dt;                       // impulso al soltar, que se va frenando
-      fling *= Math.pow(0.04, dt);
-      if (Math.abs(fling) < 5) fling = 0;
-      x -= speed * dt;                       // movimiento continuo
-    }
+    const { dx, dragging } = drag.step(dt);
+    x += dx;
+    if (!dragging) x -= speed * dt;          // movimiento continuo
     // vuelta infinita en ambas direcciones
     while (x <= -setWidth) x += setWidth;
     while (x > 0) x -= setWidth;

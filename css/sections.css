@@ -63,7 +63,8 @@
 /* ---------- Cinta negra (entre proyectos) y cierre con máquina de escribir ---------- */
 .talk { margin-top: 4.6vw; text-align: center; }
 
-.ribbon { overflow: hidden; background: var(--black); color: var(--white); padding: 1.2vw 0; }
+.ribbon { overflow: hidden; background: var(--black); color: var(--white); padding: 1.2vw 0; user-select: none; -webkit-user-select: none; }
+.ribbon.is-dragging { cursor: grabbing; }
 .ribbon__track { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
 .ribbon__item {
   padding-right: 1.2em;                 /* espacio entre repeticiones (sin guión) */
