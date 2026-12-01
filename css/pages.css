@@ -188,6 +188,7 @@
 /* ---------- SHOP en construcción (WIP) ----------
    Toda la página borrosa (el menú sigue funcionando) y una tuerca girando en el centro */
 html:has(body.is-wip) { overflow: hidden; }          /* la página de atrás no se mueve */
+.is-wip .work__filters { position: relative; z-index: 45; }   /* en WORK los filtros siguen activos sobre el aviso */
 .wip {
   position: fixed; inset: 0; z-index: 40;            /* debajo del header (50): idiomas y menú siguen activos */
   display: flex; align-items: center; justify-content: center;

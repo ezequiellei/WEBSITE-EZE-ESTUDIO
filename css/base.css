@@ -28,6 +28,8 @@ html, body { overflow-x: clip; }
 /* Al abrir el menú se bloquea el scroll; esto evita que la barra de scroll desaparezca
    y que todo el header (y las tres rayas) salte unos píxeles a la derecha. */
 html { scrollbar-gutter: stable; }
+/* En celular, al tocar un enlace no sale el resaltado azul del sistema (no es el azul del sitio) */
+html { -webkit-tap-highlight-color: transparent; }
 body {
   min-height: 100vh;
   display: flex; flex-direction: column;   /* footer siempre abajo */

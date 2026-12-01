@@ -24,7 +24,7 @@ export function renderWork(items, filters, { base = "", showPrice = false } = {}
     </section>`;
 }
 
-export function initWorkFilters() {
+export function initWorkFilters(onChange) {
   const buttons = document.querySelectorAll(".work__filters button");
   const cards = document.querySelectorAll(".card");
   const empty = document.querySelector(".work__empty");
@@ -35,6 +35,7 @@ export function initWorkFilters() {
     cards.forEach(c => { const on = c.dataset.category === id; c.hidden = !on; shown += on; });
     empty.hidden = shown > 0;
     buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === id));
+    onChange?.(id);
   };
   buttons.forEach(b => b.addEventListener("click", () => apply(b.dataset.filter)));
   apply(buttons[0].dataset.filter);

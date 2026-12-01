@@ -78,4 +78,6 @@
   color: var(--black);
 }
 .menu__nav a { transition: color .1s ease-in-out; }
-.menu__nav a:hover { color: var(--blue); }
+.menu__nav a:hover, .menu__nav a:active { color: var(--blue); }
+/* En pantallas táctiles el hover se queda pegado: solo se pinta azul al tocar */
+@media (hover: none) { .menu__nav a:hover { color: var(--black); } .menu__nav a:active { color: var(--blue); } }
