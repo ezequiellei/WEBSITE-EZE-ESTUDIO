@@ -8,7 +8,7 @@ export function renderHero(site) {
   return `
     <section class="hero ${site.logoVideo ? "hero--video" : ""}">
       ${site.logoVideo ? `
-        <video class="hero__video" muted playsinline autoplay preload="auto" aria-label="EZE ESTUDIO">
+        <video class="hero__video" muted playsinline ${site.introBlur ? "" : "autoplay"} preload="auto" aria-label="EZE ESTUDIO">
           <source src="${root()}${site.logoVideo}" type="video/mp4">
         </video>` : ""}
       <div class="hero__static" ${site.logoVideo ? "hidden" : ""}>
@@ -18,7 +18,22 @@ export function renderHero(site) {
     </section>`;
 }
 
-export function initHero() {
+export function initHero(site = {}) {
+  const blur = site.introBlur;
+  if (!blur) return startLogo();
+  // 1) la página aparece borrosa  2) se aclara  3) arranca el logo
+  const page = document.getElementById("top");
+  page.style.filter = "blur(18px)";
+  page.getBoundingClientRect();                                // fija el estado borroso antes de animar
+  setTimeout(() => {
+    page.style.transition = `filter ${blur.fade}ms ease-out`;
+    page.style.filter = "blur(0)";
+    setTimeout(() => { page.style.filter = page.style.transition = ""; }, blur.fade + 50);
+  }, blur.hold);
+  setTimeout(startLogo, blur.hold + blur.fade * 0.8);          // el logo empieza justo cuando la página ya casi está nítida
+}
+
+function startLogo() {
   const done = () => document.body.classList.add("intro-done");
   const video = document.querySelector(".hero__video");
   if (!video) return done();
