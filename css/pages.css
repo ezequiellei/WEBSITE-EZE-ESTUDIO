@@ -198,7 +198,7 @@ html:has(body.is-wip) { overflow: hidden; }          /* la página de atrás no 
 }
 .wip__box { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .wip__gear { width: 76px; height: 76px; fill: var(--black); animation: wip-spin 4s linear infinite; }
-.wip__text { font-size: 30px; font-weight: 700; letter-spacing: .04em; -webkit-text-stroke: .6px currentColor; }
+.wip__text { font-size: 30px; font-weight: 700; letter-spacing: .04em; -webkit-text-stroke: .6px currentColor; text-align: center; padding: 0 24px; }
 @keyframes wip-spin { to { transform: rotate(360deg); } }
 @keyframes wip-in { from { opacity: 0; } }
 @media (min-width: 1600px) {
