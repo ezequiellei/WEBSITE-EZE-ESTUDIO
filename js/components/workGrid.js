@@ -11,14 +11,14 @@ export function renderWork(items, filters, { base = "", showPrice = false } = {}
       </nav>` : `<div class="work__filters work__filters--empty"></div>`}
       <div class="work__grid">
         ${items.map(p => `
-          <a class="card" href="${href(base + p.slug + "/")}" data-category="${p.category}">
+          <${p.slug ? "a" : "div"} class="card" ${p.slug ? `href="${href(base + p.slug + "/")}"` : 'aria-hidden="true"'} data-category="${p.category}">
             <div class="card__img">
               ${p.thumb ? `<picture>
                 ${p.mobileThumb ? `<source media="(max-width: 750px)" srcset="${img(p.mobileThumb, 900)}">` : ""}
                 <img src="${img(p.thumb, 900)}" alt="${p.title}" loading="lazy"></picture>` : `<div class="placeholder"></div>`}
             </div>
             <h2 class="card__title">${p.title}${showPrice && p.price ? `<span class="card__price">${p.price}</span>` : ""}</h2>
-          </a>`).join("")}
+          </${p.slug ? "a" : "div"}>`).join("")}
       </div>
       <p class="work__empty" hidden>${t("WIP")}</p>
     </section>`;
