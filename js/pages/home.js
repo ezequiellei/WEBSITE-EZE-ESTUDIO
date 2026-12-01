@@ -15,7 +15,7 @@ mount([
   renderTalk(localize(talk)),
 ].join(""), { title: "Home" });
 
-initHero(site);
+initHero();
 initGallery(gallery);
 initRibbons(ribbonSpeed);
 initTalk(localize(talk));

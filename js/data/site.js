@@ -10,10 +10,6 @@ export const site = {
   /* Logo animado de entrada (home). Pon el video en esta ruta.
      Si no está, se muestra el logo fijo. */
   logoVideo: "assets/video/logo-animado.mp4",
-  /* Entrada del home: la página aparece borrosa y se aclara; luego arranca el logo.
-     hold = cuánto se queda borrosa (ms) · fade = cuánto tarda en aclararse (ms).
-     Para quitar el efecto: introBlur: false */
-  introBlur: { hold: 350, fade: 1100 },
   nav: [
     { label: "WORK", href: "work/" },
     { label: "ABOUT", href: "about/" },
