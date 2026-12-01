@@ -96,6 +96,7 @@
 .talk__line {
   margin-top: 1.2vw;
   font-weight: 700; font-size: 4.75vw; line-height: 1.36; color: var(--black);
+  -webkit-text-stroke: .025em currentColor;  /* mismo grosor que LOOKING TO DEVELOP... */
 }
 .talk__line a { transition: color .1s ease-in-out; }
 .talk__line a:hover { color: var(--blue); }
