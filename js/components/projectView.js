@@ -30,6 +30,7 @@ const items = {
   text: (it) => `
     <div class="ptext" ${place(it)}>
       ${it.text.map(t => `<p>${t}</p>`).join("")}
+      ${it.note ? `<p class="ptext__note">${it.note}</p>` : ""}
     </div>`,
 };
 

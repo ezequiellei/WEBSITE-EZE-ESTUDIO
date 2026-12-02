@@ -40,7 +40,7 @@ const product = (slug, title, amount = null) => ({
     [
       { img: "", col: 1, span: 4, ratio: "296/397" },
       { img: "", col: 5, span: 4, ratio: "299/397" },
-      { col: 9, span: 4, valign: "end", text: ["Product description."] },
+      { col: 9, span: 4, valign: "end", text: ["Product description."], note: "All pieces are handmade and may show slight variations in finish tones and texture." },
     ],
   ],
 });
