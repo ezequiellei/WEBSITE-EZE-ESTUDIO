@@ -14,13 +14,13 @@
    currency: moneda de los precios. */
 export const shop = {
   ready: false,
-  whatsapp: "570000000000",          // ← PENDIENTE: número real de WhatsApp Business
+  whatsapp: "573115577014",          // WhatsApp Business de EZE ESTUDIO (+57 311 557 7014)
   currency: "COP",
   locale: "es-CO",
 };
 
 const money = (n) => n == null ? "" :
-  new Intl.NumberFormat(shop.locale, { style: "currency", currency: shop.currency, maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat(shop.locale, { style: "currency", currency: shop.currency, maximumFractionDigits: 0 }).format(n) + " " + shop.currency;
 
 /* amount = precio en número, sin puntos (p. ej. 850000). null = precio por confirmar */
 const product = (slug, title, amount = null) => ({
@@ -30,7 +30,7 @@ const product = (slug, title, amount = null) => ({
   price: money(amount),
   category: "objects",
   thumb: "",
-  info: [title, "Material", "Dimensions"],
+  info: [title, "Solid flormorado wood", "Dimensions", ...(amount != null ? ["", money(amount)] : [])],
   buy: { label: "ADD TO CART", add: slug },
   rows: [
     [
@@ -46,9 +46,9 @@ const product = (slug, title, amount = null) => ({
 });
 
 export const products = [
-  product("garra-pata-stool", "Garra-pata Stool", null),   // ← PENDIENTE: precios
-  product("cuadrupedo-stool", "Cuadrúpedo Stool", null),
-  product("tripode-stool", "Trípode Stool", null),
+  product("garra-pata-stool", "Garra-pata Stool", 700000),
+  product("cuadrupedo-stool", "Cuadrúpedo Stool", 900000),
+  product("tripode-stool", "Trípode Stool", 800000),
   { ...product("producto-04", "Coming soon"), buy: null },   // 4.º producto: nombre por definir; aún no se puede agregar al carrito
 ];
 

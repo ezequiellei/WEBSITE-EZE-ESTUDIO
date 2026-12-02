@@ -10,7 +10,7 @@ import { t, localize } from "../utils/i18n.js";
 const bag = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20l-1.6 17H7.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 13V8.5a4.5 4.5 0 0 1 9 0V13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 const money = (n) => n == null ? "" :
-  new Intl.NumberFormat(shop.locale, { style: "currency", currency: shop.currency, maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat(shop.locale, { style: "currency", currency: shop.currency, maximumFractionDigits: 0 }).format(n) + " " + shop.currency;
 
 export function initCart() {
   const header = document.querySelector(".header__right");
