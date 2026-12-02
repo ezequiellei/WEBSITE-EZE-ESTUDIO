@@ -8,7 +8,7 @@ const items = {
   info: (it, p) => `
     <div class="pinfo pinfo--${it.align || "right"}" ${place(it)}>
       ${p.info.map(l => `<p>${l || "&nbsp;"}</p>`).join("")}
-      ${p.buy ? `<p class="pinfo__buy"><a class="link-blue" href="${p.buy.href}">${p.buy.label}</a></p>` : ""}
+      ${p.buy ? `<p class="pinfo__buy"><a class="link-blue" href="${p.buy.href || "#"}" ${p.buy.add ? `data-add="${p.buy.add}"` : ""}>${p.buy.label}</a></p>` : ""}
     </div>`,
 
   img: (it) => `

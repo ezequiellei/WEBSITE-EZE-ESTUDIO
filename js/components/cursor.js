@@ -8,7 +8,7 @@
 
 const TO_PROJECT = ".card, .project__img, .cta";
 /* Donde el texto se pone azul al pasar el mouse, la bola también */
-const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue, .social a";
+const BLUE = ".talk__line a, .menu__nav a, .cta, .link-blue, .social a, .cartbtn, .cart__order, .cline__name, .cline__rm";
 
 /* Desplazamiento lento y suave hasta "to" en "ms" milisegundos */
 export function slowScroll(to, ms, done) {

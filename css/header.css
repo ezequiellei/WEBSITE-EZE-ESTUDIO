@@ -40,8 +40,9 @@
 
 /* Menú: tres rayas que se transforman en X (mismas medidas que el ícono original:
    rayas de 47.7 × 4 px separadas 12.4 px, en un botón de 60 × 60 px) */
+.header__right { justify-self: end; display: flex; align-items: center; gap: 14px; }
 .burger {
-  justify-self: end; position: relative; z-index: 110;   /* queda por encima del menú abierto */
+  position: relative; z-index: 110;   /* queda por encima del menú abierto */
   font-size: 1px;                                        /* 1em = 1 px (crece en pantallas grandes) */
   width: 60em; height: 60em; padding: 0;
   background: none; border: 0; cursor: pointer;

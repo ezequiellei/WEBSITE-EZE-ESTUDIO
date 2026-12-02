@@ -7,14 +7,31 @@
    Si una imagen está vacía (img: "") se muestra un recuadro gris.
    ========================================================== */
 
-const product = (slug, title) => ({
+/* ---------- Configuración de la tienda ----------
+   ready:    false = el público ve el Shop borroso con "SOON AVAILABLE".
+             Para revisarlo en privado: abrir la página con ?preview al final.
+   whatsapp: número de WhatsApp Business con indicativo, solo dígitos (57 = Colombia).
+   currency: moneda de los precios. */
+export const shop = {
+  ready: false,
+  whatsapp: "570000000000",          // ← PENDIENTE: número real de WhatsApp Business
+  currency: "COP",
+  locale: "es-CO",
+};
+
+const money = (n) => n == null ? "" :
+  new Intl.NumberFormat(shop.locale, { style: "currency", currency: shop.currency, maximumFractionDigits: 0 }).format(n);
+
+/* amount = precio en número, sin puntos (p. ej. 850000). null = precio por confirmar */
+const product = (slug, title, amount = null) => ({
   slug,
   title,
-  price: "",
+  amount,
+  price: money(amount),
   category: "objects",
   thumb: "",
   info: [title, "Material", "Dimensions"],
-  buy: { label: "BUY", href: `mailto:info@ezeestudio.co?subject=${encodeURIComponent(title)}` },
+  buy: { label: "ADD TO CART", add: slug },
   rows: [
     [
       { info: true, col: 1, span: 4, align: "right", valign: "end" },
@@ -29,10 +46,10 @@ const product = (slug, title) => ({
 });
 
 export const products = [
-  product("garra-pata-stool", "Garra-pata Stool"),
-  product("cuadrupedo-stool", "Cuadrúpedo Stool"),
-  product("tripode-stool", "Trípode Stool"),
-  product("producto-04", "Coming soon"),   // 4.º producto: nombre por definir
+  product("garra-pata-stool", "Garra-pata Stool", null),   // ← PENDIENTE: precios
+  product("cuadrupedo-stool", "Cuadrúpedo Stool", null),
+  product("tripode-stool", "Trípode Stool", null),
+  { ...product("producto-04", "Coming soon"), buy: null },   // 4.º producto: nombre por definir; aún no se puede agregar al carrito
 ];
 
 /* SHOP no muestra filtros */

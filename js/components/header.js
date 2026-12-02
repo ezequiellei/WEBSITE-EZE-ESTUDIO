@@ -14,9 +14,11 @@ export function renderHeader(root, site) {
       <a class="header__mark" href="${href("")}" aria-label="EZE ESTUDIO — home">
         <img src="${img(site.logo, 200)}" alt="EZE ESTUDIO">
       </a>
-      <button class="burger" aria-label="Menu" aria-expanded="false">
-        <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
-      </button>
+      <div class="header__right">
+        <button class="burger" aria-label="Menu" aria-expanded="false">
+          <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+        </button>
+      </div>
     </header>
 
     <div class="menu" role="dialog" aria-label="Menu" aria-hidden="true">
